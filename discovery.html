@@ -244,6 +244,10 @@
             <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-schematic-top.webp" data-label="Top-level synthesized schematic"></div>
             <figcaption><strong>The circuit Vivado built from my code</strong> (top level, 49 cells). Left to right: input buffers for the clock, switches, and buttons; two flip-flops per switch (<code>sw_sync1</code>, <code>sw_sync2</code>) that synchronize the inputs to the clock; debouncers for the Start, MAC, and Reset buttons; the <code>accelerator</code> block; and output buffers driving the 16 LEDs. Click to enlarge.</figcaption>
           </figure>
+          <figure class="dp-media card dp-wide dp-schematic">
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-schematic-accelerator.webp" data-label="Accelerator synthesized schematic"></div>
+            <figcaption><strong>Inside the <code>accelerator</code> block</strong> (50 cells), matching my block diagram. Top left: the 2-bit counter (<code>count_reg</code>) and the <code>running</code> and <code>done</code> flags that form the control unit. Left and bottom: the 4 × 4 multiplier, built from lookup tables and carry chains (<code>product</code> cells). Bottom right: the 10-bit adder (<code>acc0_carry</code>). Right edge: the ten flip-flops of the accumulator register (<code>acc_reg[0]</code>–<code>acc_reg[9]</code>). Click to enlarge.</figcaption>
+          </figure>
           <div class="dp-gallery dp-gallery-2">
             <figure class="dp-media card">
               <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-sources.webp" data-label="Vivado source hierarchy"></div>
