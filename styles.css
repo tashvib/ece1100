@@ -432,3 +432,33 @@ h1, h2, h3{line-height:1.2; margin:0}
 /* featured Discovery card: show the whole board photo so every LED is visible */
 .featured-media.is-contain{background:#2a2622; padding:16px}
 .featured-media.is-contain img{object-fit:contain; height:auto; border-radius:10px}
+
+/* Discovery page: rubric-ordered parts */
+.dp-part-head{display:flex; gap:18px; align-items:flex-start}
+.dp-part-head .eyebrow{margin-bottom:4px}
+.dp-part-num{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; border-radius:50%; background:var(--accent); color:var(--bg); font-family:'Playfair Display', Georgia, serif; font-weight:700; font-size:26px; margin-top:4px}
+.dp-overview{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:32px; align-items:start}
+.dp-overview .dp-media-hero{position:sticky; top:calc(var(--header-h) + 16px)}
+.dp-overview .prose p{font-size:16px}
+.dp-overview .prose .lede{font-size:18px}
+.dp-timeline{list-style:none; padding:0; margin:0 0 12px; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px}
+.dp-timeline li{display:flex; gap:10px; align-items:flex-start; padding:14px; background:var(--surface); border:1px solid var(--border); border-radius:12px}
+.dp-timeline strong{font-size:15px}
+.dp-timeline p{margin:4px 0 0; font-size:13px; color:var(--muted); line-height:1.45}
+.dp-tl-step{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--gold-soft); color:var(--text); font-size:13px; font-weight:600}
+.dp-success{border-top:3px solid #3fa35b}
+.dp-challenge{border-top:3px solid var(--gold)}
+.dp-skills{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px}
+.dp-skill{padding:20px 22px}
+.dp-skill .card-title{font-size:17px}
+@media (max-width:900px){
+  .dp-timeline{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .dp-skills{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .dp-overview{grid-template-columns:1fr}
+  .dp-overview .dp-media-hero{position:static}
+}
+@media (max-width:640px){
+  .dp-timeline, .dp-skills{grid-template-columns:1fr}
+  .dp-part-num{width:40px; height:40px; font-size:20px}
+  .dp-part-head{gap:12px}
+}
