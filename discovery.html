@@ -45,7 +45,7 @@
         <div class="wrap">
           <div class="eyebrow">ECE 1100 Discovery Project</div>
           <h1 class="page-title">A Dot-Product Accelerator on an FPGA</h1>
-          <p class="dp-lede">I designed a four-element multiply-accumulate (MAC) accelerator in SystemVerilog, verified it in simulation, and implemented it on a Basys 3 FPGA with Vivado. It computes a dot product, the core operation inside neural-network hardware.</p>
+          <p class="dp-lede">I designed a four-element multiply-accumulate (MAC) accelerator in SystemVerilog, verified it in simulation, and implemented it on a Basys 3 FPGA with Vivado. It computes a dot product, the operation that neural-network hardware performs most often.</p>
           <ul class="dp-stats" aria-label="Results at a glance">
             <li><span class="dp-stat-num">25</span><span class="dp-stat-label">Final result, matched in simulation and on hardware</span></li>
             <li><span class="dp-stat-num">4 / 4</span><span class="dp-stat-label">Simulation tests passed</span></li>
@@ -73,12 +73,12 @@
           </div>
           <div class="dp-overview">
             <div class="prose">
-              <p class="lede">Neural networks spend most of their time doing one thing: multiplying numbers together and adding up the results. For my Discovery Project, I built the hardware that performs that operation, a dot-product accelerator, and ran it on a real FPGA.</p>
-              <p>A dot product takes two lists of numbers, multiplies each matching pair, and sums the products. In a neural network, one list holds a neuron’s inputs and the other holds its learned weights. Chips built for AI, such as GPUs and Google’s TPUs, contain thousands of small circuits called multiply-accumulate (MAC) units that do exactly this. Since I want to work in AI hardware acceleration, I wanted to build one of these units myself instead of only reading about them. I started the semester with no hardware background, so the project was also how I learned digital design.</p>
-              <p>My accelerator computes a four-element dot product of 4-bit unsigned numbers. The input <em>x</em> is set on switches SW3–SW0 and the weight <em>w</em> on SW7–SW4. Each press of the center button multiplies the current pair and adds the product to a running total stored in an accumulator register. Instead of building four separate multipliers, the design reuses one multiplier and one adder across four clock-controlled steps. That trade-off between speed and chip area is the same one real accelerators make. A control unit counts the four operations, lights a “done” LED when they are finished, and ignores any further presses until the board is reset. The 10-bit result appears in binary on LEDs LD9–LD0.</p>
-              <p>I followed the same flow used in industry. I wrote the design in SystemVerilog, then built a self-checking testbench and simulated it on EDA Playground. All four tests passed: a normal dot product, the largest possible result, an all-zero input, and a reset in the middle of a calculation. Next I used AMD Vivado to synthesize the design into logic gates, place and route it on the Artix-7 chip, check its timing, and generate a bitstream to program the Basys 3 board.</p>
-              <p>The results matched at every stage. For the inputs (2, 4, 1, 3) and weights (3, 2, 5, 2), the expected answer is 2·3 + 4·2 + 1·5 + 3·2 = 25, and the board’s LEDs showed exactly 25. The design used 57 lookup tables and 104 flip-flops, about 0.3% of the chip, and met timing with 4.769 ns of slack at the board’s 100 MHz clock. I also ran two extra hardware tests. In the first, the result stayed at 25 after it finished, even when I changed the switches or pressed the button again. In the second, I set every input to 15 to produce the worst case, 900, which proved my 10-bit accumulator never overflows.</p>
-              <p>This project taught me how a circuit that does arithmetic also has to know <em>when</em> to do it, and it gave me hands-on experience with the complete path from code to working hardware.</p>
+              <p class="lede">Most of the computation in a neural network is multiplying numbers and adding the products. For my Discovery Project, I designed a dot-product accelerator that performs this operation and implemented it on an FPGA.</p>
+              <p>A dot product takes two lists of numbers, multiplies each matching pair, and sums the products. In a neural network, one list holds a neuron’s inputs and the other holds its learned weights. Chips built for AI, such as GPUs and Google’s TPUs, contain thousands of multiply-accumulate (MAC) units that compute these sums. I am interested in AI hardware acceleration, so I chose to build one of these units. I started the semester with no hardware background, so the project was also how I learned digital design.</p>
+              <p>My accelerator computes a four-element dot product of 4-bit unsigned numbers. The input <em>x</em> is set on switches SW3–SW0 and the weight <em>w</em> on SW7–SW4. Each press of the center button multiplies the current pair and adds the product to a running total stored in an accumulator register. Instead of four separate multipliers, the design reuses one multiplier and one adder over four steps. This uses less hardware but takes more clock cycles. A control unit counts the four operations, lights a “done” LED when they are finished, and ignores any further presses until the board is reset. The 10-bit result appears in binary on LEDs LD9–LD0.</p>
+              <p>I wrote the design in SystemVerilog, then built a self-checking testbench and simulated it on EDA Playground. All four tests passed: a normal dot product, the largest possible result, an all-zero input, and a reset in the middle of a calculation. I then used AMD Vivado to synthesize the design, place and route it on the Artix-7 FPGA, check timing, and generate a bitstream for the Basys 3 board.</p>
+              <p>For the inputs (2, 4, 1, 3) and weights (3, 2, 5, 2), the expected result is 2·3 + 4·2 + 1·5 + 3·2 = 25. The simulation and the board’s LEDs both showed 25. The design used 57 lookup tables and 104 flip-flops, about 0.3% of the chip, and met timing with 4.769 ns of slack at the board’s 100 MHz clock. I ran two additional hardware tests. In the first, the result stayed at 25 after the fourth operation, even when I changed the switches or pressed the button again. In the second, every input was set to 15, giving the maximum result of 900, which fits in the 10-bit accumulator without overflow.</p>
+              <p>The project covered the full flow from writing SystemVerilog to programming and testing a physical FPGA, including the control logic that decides when each calculation happens.</p>
             </div>
             <figure class="dp-media card">
               <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-02-result-25.webp" data-label="LEDs showing 25 and done"></div>
@@ -94,7 +94,7 @@
           <div class="dp-group-num">01</div>
           <div>
             <h2 class="dp-group-title">The Problem</h2>
-            <p class="dp-group-sub">What I wanted to build, and why.</p>
+            <p class="dp-group-sub">The project idea and motivation.</p>
           </div>
         </div>
       </section>
@@ -108,12 +108,12 @@
           </div>
           <div class="dp-split">
             <div class="prose">
-              <p>I’m interested in how AI workloads actually run on chips. Each neuron in a neural network multiplies its inputs by a set of weights and adds the products together, which is a dot product. AI accelerators are mostly large arrays of the same <strong>multiply-accumulate (MAC) unit</strong>, repeated thousands of times.</p>
-              <p>Starting with a single MAC unit kept the project small enough to finish in a semester while still teaching the full hardware flow: design, simulation, synthesis, implementation, and testing on a real FPGA.</p>
+              <p>I’m interested in how AI workloads run on hardware. Each neuron in a neural network multiplies its inputs by a set of weights and adds the products together, which is a dot product. AI accelerators contain large arrays of <strong>multiply-accumulate (MAC) units</strong> that compute these sums in parallel.</p>
+              <p>I limited the project to a single MAC unit so it could be finished in one semester while still covering design, simulation, synthesis, implementation, and testing on an FPGA.</p>
             </div>
             <div class="card dp-formula">
               <div class="dp-formula-eq">x · w = x<sub>0</sub>w<sub>0</sub> + x<sub>1</sub>w<sub>1</sub> + x<sub>2</sub>w<sub>2</sub> + x<sub>3</sub>w<sub>3</sub></div>
-              <p><strong>My goal:</strong> compute this sum in hardware for four pairs of 4-bit numbers, using <strong>one shared multiplier and accumulator</strong>, and show the result on the board’s LEDs.</p>
+              <p><strong>Goal:</strong> compute this sum in hardware for four pairs of 4-bit numbers using <strong>one shared multiplier and accumulator</strong>, and display the result on the board’s LEDs.</p>
             </div>
           </div>
         </div>
@@ -125,7 +125,7 @@
           <div class="dp-group-num">02</div>
           <div>
             <h2 class="dp-group-title">The Process</h2>
-            <p class="dp-group-sub">How I learned, designed, verified, and built it.</p>
+            <p class="dp-group-sub">Learning, design, verification, and implementation.</p>
           </div>
         </div>
       </section>
@@ -145,7 +145,7 @@
               <div class="dp-phase-date">September 29</div>
               <h3 class="dp-phase-title">Initial research and project proposal</h3>
               <div class="prose dp-phase-text">
-                <p>I began with a general curiosity about AI chips, especially NVIDIA GPUs and Google’s Tensor Processing Units (TPUs). After researching how neural networks compute, I became interested in the arithmetic circuits inside AI accelerators. I narrowed my idea to a four-element dot-product accelerator that I would run on real hardware, and submitted my proposal on September 29.</p>
+                <p>I started by reading about AI chips, especially NVIDIA GPUs and Google’s Tensor Processing Units (TPUs). After researching how neural networks compute, I became interested in the arithmetic circuits inside AI accelerators. I narrowed my idea to a four-element dot-product accelerator that I would run on real hardware, and submitted my proposal on September 29.</p>
               </div>
             </div>
           </article>
@@ -156,7 +156,7 @@
               <h3 class="dp-phase-title">Learning digital logic from scratch</h3>
               <div class="prose dp-phase-text">
                 <p>I learned binary numbers, logic gates, half and full adders, registers, clock signals, and the difference between combinational and sequential logic.</p>
-                <p>That last idea turned out to be the most important. Combinational logic <em>computes</em> a value, while sequential logic <em>stores</em> it on a clock edge. My accelerator needed both: it had to multiply and add, and also remember the running total between steps.</p>
+                <p>Combinational logic computes a value, and sequential logic stores it on a clock edge. My accelerator needed both: combinational logic for the multiply and add, and registers to hold the running total between steps.</p>
               </div>
             </div>
           </article>
@@ -167,7 +167,7 @@
               <h3 class="dp-phase-title">Learning Verilog and SystemVerilog</h3>
               <div class="prose dp-phase-text">
                 <p>I studied hardware description languages with <a href="https://www.chipverify.com/" target="_blank" rel="noopener noreferrer">ChipVerify</a> (modules, ports, continuous assignments, and clocked <code>always_ff</code> blocks) and practiced on <a href="https://hdlbits.01xz.net/wiki/Main_Page" target="_blank" rel="noopener noreferrer">HDLBits</a> exercises.</p>
-                <p>The biggest adjustment from Java was thinking in hardware: every part of a circuit runs at the same time, instead of instructions running one after another.</p>
+                <p>Coming from Java, the main adjustment was that all parts of a circuit operate at the same time rather than executing one instruction after another.</p>
               </div>
             </div>
           </article>
@@ -177,7 +177,7 @@
               <div class="dp-phase-date">Late October to early November</div>
               <h3 class="dp-phase-title">Designing the accelerator</h3>
               <div class="prose dp-phase-text">
-                <p>I learned how multiply-accumulate (MAC) units work and designed my architecture: two 4-bit unsigned inputs, an 8-bit product, a 10-bit accumulator, and control logic that manages four operations. I chose to reuse one multiplier and adder instead of building four, which taught me the trade-off between hardware cost and speed.</p>
+                <p>I learned how multiply-accumulate (MAC) units work and designed my architecture: two 4-bit unsigned inputs, an 8-bit product, a 10-bit accumulator, and control logic that manages four operations. I reused one multiplier and adder instead of building four, which uses less hardware at the cost of more clock cycles.</p>
               </div>
               <a class="dp-see" href="#architecture">See Hardware Architecture &amp; SystemVerilog →</a>
             </div>
@@ -188,7 +188,7 @@
               <div class="dp-phase-date">Mid to late November</div>
               <h3 class="dp-phase-title">Preparing for simulation and hardware</h3>
               <div class="prose dp-phase-text">
-                <p>I wrote the design in SystemVerilog and built a testbench to check it. I also researched FPGAs, which let me run a real circuit without manufacturing a chip, and chose the Basys 3 board. I planned how its switches, pushbuttons, and LEDs would act as my accelerator’s inputs, controls, and output.</p>
+                <p>I wrote the design in SystemVerilog and built a testbench to check it. I also researched FPGA boards and chose the Digilent Basys 3. I planned how its switches, pushbuttons, and LEDs would act as my accelerator’s inputs, controls, and output.</p>
               </div>
             </div>
           </article>
@@ -209,7 +209,7 @@
               <div class="dp-phase-date">November 28</div>
               <h3 class="dp-phase-title">FPGA implementation and physical demonstration</h3>
               <div class="prose dp-phase-text">
-                <p>In Vivado, I mapped my signals to the board’s pins, then synthesized, placed and routed, timed, and generated a bitstream. After troubleshooting my Linux virtual machine, the board’s power, and the USB connection, I programmed the FPGA. The LEDs stepped through 6, 14, 19, and 25, matching my hand calculation and simulation. That completed my main goal: turning a math operation into a working physical circuit.</p>
+                <p>In Vivado, I mapped my signals to the board’s pins, then synthesized, placed and routed, timed, and generated a bitstream. After troubleshooting my Linux virtual machine, the board’s power, and the USB connection, I programmed the FPGA. The LEDs stepped through 6, 14, 19, and 25, matching my hand calculation and simulation. This completed the main goal of the project.</p>
               </div>
               <a class="dp-see" href="#fpga">See FPGA Implementation and Physical Demonstration →</a>
             </div>
@@ -237,7 +237,7 @@
           <div class="section-head">
             <div class="eyebrow">02 · The Process</div>
             <h2>Hardware Architecture &amp; SystemVerilog Implementation</h2>
-            <p class="section-sub">The circuit I designed, how the files fit together, and the code behind it.</p>
+            <p class="section-sub">Block diagram, module hierarchy, and SystemVerilog code.</p>
           </div>
           <figure class="card dp-diagram" id="design-diagram">
             <svg viewBox="0 0 860 300" role="img" aria-labelledby="dp-arch-title dp-arch-desc">
@@ -340,7 +340,7 @@
               <ul class="dp-filelist">
                 <li><span class="dp-file">basys3_top.sv</span><span>Top level. Connects the board’s switches, buttons, and LEDs to the accelerator.</span></li>
                 <li><span class="dp-file">dotprod_mod</span><span>The accelerator: multiplier, adder, 10-bit accumulator, and control logic.</span></li>
-                <li><span class="dp-file">button_debounce</span><span>Turns each noisy button press into one clean pulse. Used three times.</span></li>
+                <li><span class="dp-file">button_debounce</span><span>Converts each button press into a single clean pulse. Used three times.</span></li>
                 <li><span class="dp-file">Basys 3 XDC</span><span>Constraints file that maps every signal to a physical FPGA pin.</span></li>
                 <li><span class="dp-file">testbench.sv</span><span>Self-checking testbench (<code>dotprod_mod_tb</code>) run on EDA Playground.</span></li>
               </ul>
@@ -409,7 +409,7 @@
           <div class="section-head">
             <div class="eyebrow">02 · The Process</div>
             <h2>Simulation &amp; Verification</h2>
-            <p class="section-sub">Testing the design in SystemVerilog before touching hardware.</p>
+            <p class="section-sub">Testbench, test cases, and waveforms.</p>
           </div>
           <div class="card dp-card dp-trace">
             <h3 class="card-title">Accumulator trace</h3>
@@ -503,7 +503,7 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
           </figure>
           <figure class="dp-media card dp-schematic dp-map">
             <div class="media-slot" data-kind="image" data-src="assets/discovery/schematic-region-map.webp" data-label="Simplified map of the accelerator schematic"></div>
-            <figcaption><strong>Simplified map of the schematic above.</strong> I grouped the real cells into four regions: (1) control logic, (2) the multiplier, (3) the adder, and (4) the registers that hold the running sum and the done flag. The adder’s output loops back into the registers, which is the “accumulate” in multiply-accumulate.</figcaption>
+            <figcaption><strong>Simplified map of the schematic above.</strong> I grouped the real cells into four regions: (1) control logic, (2) the multiplier, (3) the adder, and (4) the registers that hold the running sum and the done flag. The adder’s output feeds back into the accumulator registers.</figcaption>
           </figure>
           <div class="dp-gallery dp-gallery-2">
             <figure class="dp-media card">
@@ -540,7 +540,7 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
           <div class="section-head">
             <div class="eyebrow">02 · The Process</div>
             <h2>Project Successes and Failures</h2>
-            <p class="section-sub">What worked, what got in the way, and the engineering decisions I made.</p>
+            <p class="section-sub">Results, problems encountered, and how they were solved.</p>
           </div>
           <div class="dp-grid-2">
             <div class="card dp-card dp-success">
@@ -548,23 +548,23 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
               <ul class="points">
                 <li><strong>Hardware matched simulation:</strong> the board showed 25, the same answer as my hand calculation and the testbench.</li>
                 <li><strong>All four simulation tests passed</strong>, including the worst case and a reset partway through.</li>
-                <li><strong>Timing met with room to spare:</strong> +4.769 ns setup slack and 0 failing paths at 100 MHz.</li>
-                <li><strong>Small and efficient:</strong> 57 LUTs and 104 flip-flops, about 0.3% of the chip.</li>
+                <li><strong>Timing met:</strong> +4.769 ns setup slack and 0 failing paths at 100 MHz.</li>
+                <li><strong>Low resource use:</strong> 57 LUTs and 104 flip-flops, about 0.3% of the chip.</li>
                 <li><strong>Both extra hardware tests passed</strong> (videos below).</li>
               </ul>
             </div>
             <div class="card dp-card dp-challenge">
               <h3 class="card-title">Challenges, decisions, and solutions</h3>
               <ul class="points">
-                <li><strong>Simulation vs. a real board.</strong> My testbench fed in new inputs every clock cycle. At 100 MHz, the board would finish all four MACs in 40 ns, far faster than anyone can flip switches. I added an <code>enable</code> input tied to the center button, so each press runs exactly one step.</li>
+                <li><strong>Simulation vs. a real board.</strong> My testbench fed in new inputs every clock cycle. At 100 MHz, the board would finish all four MACs in 40 ns, much faster than switches can be changed by hand. I added an <code>enable</code> input tied to the center button, so each press runs exactly one step.</li>
                 <li><strong>Mechanical buttons “bounce.”</strong> One press can look like several, which would run several MACs at once. I added a debouncer module for each button so one press counts as exactly one action.</li>
                 <li><strong>Switches can change mid-read.</strong> A switch flipped right as the clock samples it can give an unstable value. Each switch passes through two flip-flops in a row (a two-stage synchronizer) so it settles before it’s used. I also mapped every signal to a physical pin with the Basys 3 constraints (XDC) file.</li>
                 <li><strong>Vivado doesn’t run on a Mac.</strong> I set up an Ubuntu Linux virtual machine with UTM on my MacBook and ran Vivado 2023.2 inside it, then troubleshot the VM, the board’s power, and the USB connection before the FPGA would program.</li>
               </ul>
               <h4 class="dp-also">Also along the way</h4>
               <ul class="points">
-                <li><strong>Starting from zero.</strong> I had no hardware background, so I spent October learning digital logic and SystemVerilog before designing anything.</li>
-                <li><strong>Thinking in hardware, not Java.</strong> I had to stop picturing code that runs line by line and start picturing circuits that all run at once on each clock edge.</li>
+                <li><strong>No prior hardware experience.</strong> I had no hardware background, so I spent October learning digital logic and SystemVerilog before designing anything.</li>
+                <li><strong>Moving from software to hardware.</strong> In Java, statements run in order. In hardware, all of the logic operates in parallel and registers update on each clock edge.</li>
                 <li><strong>Picking the accumulator width.</strong> An 8-bit register overflows at 255, but the largest possible answer is 900. I worked out the worst case and used 10 bits.</li>
                 <li><strong>Stopping at the right time.</strong> The circuit has to ignore extra presses after the fourth MAC. A 2-bit counter and done flag handle this, and I tested it in both simulation and hardware.</li>
               </ul>
@@ -579,7 +579,7 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
           <div class="dp-group-num">03</div>
           <div>
             <h2 class="dp-group-title">The Outcome</h2>
-            <p class="dp-group-sub">The working accelerator, what I gained, and what comes next.</p>
+            <p class="dp-group-sub">Demonstration, skills, and next steps.</p>
           </div>
         </div>
       </section>
@@ -600,13 +600,13 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
             <figure class="dp-media card">
               <div class="media-slot" data-kind="video" data-src="assets/discovery/02_Control_Logic_Test.mp4" data-poster="assets/discovery/02_Control_Logic_Test.jpg" data-label="Control logic test video"></div>
               <figcaption>
-                <strong>Control logic.</strong> After the fourth MAC, changing the switches or pressing the center button leaves the result at 25. The accelerator stops accepting operations once it's done. Reset clears the accumulator and the done LED.
+                <strong>Control logic.</strong> After the fourth MAC, changing the switches or pressing the center button leaves the result at 25. The accelerator ignores further operations once done is set. Reset clears the accumulator and the done LED.
               </figcaption>
             </figure>
             <figure class="dp-media card">
               <div class="media-slot" data-kind="video" data-src="assets/discovery/03_Maximum_Value_Test.mp4" data-poster="assets/discovery/03_Maximum_Value_Test.jpg" data-label="Maximum-value stress test video"></div>
               <figcaption>
-                <strong>Maximum-value stress test.</strong> With every input at 15, the sum goes 225 → 450 → 675 → 900. The final pattern is 1110000100 on LD9–LD0 (LD9, LD8, LD7, LD2) plus the done LED, proving the 10-bit accumulator never overflows.
+                <strong>Maximum-value stress test.</strong> With every input at 15, the sum goes 225 → 450 → 675 → 900. The final pattern is 1110000100 on LD9–LD0 (LD9, LD8, LD7, LD2) plus the done LED, so the 10-bit accumulator does not overflow.
               </figcaption>
             </figure>
           </div>
@@ -637,7 +637,7 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
           <div class="section-head">
             <div class="eyebrow">03 · The Outcome</div>
             <h2>ECE Skills Gained</h2>
-            <p class="section-sub">The engineering skills this project gave me.</p>
+            <p class="section-sub">Technical skills developed during the project.</p>
           </div>
           <div class="dp-skills">
             <article class="card dp-skill">
@@ -673,28 +673,28 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
           <div class="section-head">
             <div class="eyebrow">03 · The Outcome</div>
             <h2>Final Thoughts &amp; Future Directions</h2>
-            <p class="section-sub">My overall experience and where I want to take it next.</p>
+            <p class="section-sub">Reflection and next steps.</p>
           </div>
           <ol class="dp-path">
             <li class="card">
               <span class="dp-path-step">Where I am</span>
-              <h3 class="card-title">Hooked on AI hardware</h3>
-              <p class="card-text">Building a MAC unit myself made specialized AI hardware feel real, and it confirmed my choice of the <strong>Computing Hardware &amp; Emerging Architectures (CHEA)</strong> thread.</p>
+              <h3 class="card-title">Interest in AI hardware</h3>
+              <p class="card-text">Building a MAC unit strengthened my interest in specialized AI hardware and confirmed my choice of the <strong>Computing Hardware &amp; Emerging Architectures (CHEA)</strong> thread.</p>
             </li>
             <li class="card">
               <span class="dp-path-step">Next course</span>
               <h3 class="card-title">ECE 4804A: VLSI Design, Theory to Tape-out</h3>
-              <p class="card-text">I can now design the circuit behind an AI accelerator. Next I want to learn how it’s built and optimized in silicon.</p>
+              <p class="card-text">This project covered the logic design. I want to learn how these circuits are implemented and optimized in silicon.</p>
             </li>
             <li class="card">
               <span class="dp-path-step">Next project</span>
               <h3 class="card-title">From FPGA to ASIC with Tiny Tapeout</h3>
-              <p class="card-text">Turn this design into a real chip through Tiny Tapeout, get the fabricated chip back, and test my own circuit on it.</p>
+              <p class="card-text">Implement this design as an ASIC through Tiny Tapeout, then test the fabricated chip.</p>
             </li>
             <li class="card dp-path-goal">
               <span class="dp-path-step">Where I’m headed</span>
               <h3 class="card-title">Chip design</h3>
-              <p class="card-text">This project gave me a clear direction within ECE.</p>
+              <p class="card-text">The area of ECE I want to pursue.</p>
             </li>
           </ol>
           <div class="card dp-card dp-continue">
