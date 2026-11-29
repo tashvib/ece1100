@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=40">
+    <link rel="stylesheet" href="styles.css?v=41">
   </head>
   <body>
     <header class="site-header">
@@ -28,12 +28,14 @@
 
     <nav class="dp-presenter" aria-label="Presentation sections">
       <div class="dp-presenter-inner">
-        <a href="#idea" data-step="1"><span>1</span>Idea</a>
-        <a href="#progress" data-step="2"><span>2</span>Progress</a>
-        <a href="#outcomes" data-step="3"><span>3</span>Successes &amp; Failures</a>
-        <a href="#demo" data-step="4"><span>4</span>Demo</a>
-        <a href="#skills" data-step="5"><span>5</span>Skills</a>
-        <a href="#thoughts" data-step="6"><span>6</span>Final Thoughts</a>
+        <a href="#idea" data-stop="idea"><span>1</span>Idea</a>
+        <a href="#progress" data-stop="progress"><span>2</span>Progress</a>
+        <a href="#design-diagram" data-stop="design-diagram" class="dp-sub-stop"><span>↳</span>Design diagram</a>
+        <a href="#waveform" data-stop="waveform" class="dp-sub-stop"><span>↳</span>Waveform</a>
+        <a href="#outcomes" data-stop="outcomes"><span>3</span>Successes &amp; Failures</a>
+        <a href="#demo" data-stop="demo"><span>4</span>Demo</a>
+        <a href="#skills" data-stop="skills"><span>5</span>Skills</a>
+        <a href="#thoughts" data-stop="thoughts"><span>6</span>Final Thoughts</a>
       </div>
     </nav>
 
@@ -106,7 +108,6 @@
           </div>
           <div class="dp-split">
             <div class="prose">
-              <p><strong>The pitch:</strong> build the basic building block of an AI chip, a multiply-accumulate unit, and run it on real hardware.</p>
               <p>I’m interested in how AI workloads actually run on chips. Each neuron in a neural network multiplies its inputs by a set of weights and adds the products together, which is a dot product. AI accelerators are mostly large arrays of the same <strong>multiply-accumulate (MAC) unit</strong>, repeated thousands of times.</p>
               <p>Starting with a single MAC unit kept the project small enough to finish in a semester while still teaching the full hardware flow: design, simulation, synthesis, implementation, and testing on a real FPGA.</p>
             </div>
@@ -238,7 +239,7 @@
             <h2>Hardware Architecture &amp; SystemVerilog Implementation</h2>
             <p class="section-sub">The circuit I designed, how the files fit together, and the code behind it.</p>
           </div>
-          <figure class="card dp-diagram">
+          <figure class="card dp-diagram" id="design-diagram">
             <svg viewBox="0 0 860 300" role="img" aria-labelledby="dp-arch-title dp-arch-desc">
               <title id="dp-arch-title">Accelerator block diagram</title>
               <desc id="dp-arch-desc">Switches SW3 to SW0 and SW7 to SW4 supply two 4-bit numbers to a 4 by 4 multiplier. Its 8-bit product goes to a 10-bit adder whose output is stored in the accumulator register. The register feeds back into the adder and drives LEDs LD9 to LD0. A control unit driven by the Reset, Start, and MAC buttons counts four operations, enables the accumulator, and lights the done LED, LD15.</desc>
@@ -470,7 +471,7 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
             <div class="media-slot" data-kind="image" data-src="assets/discovery/sim-testbench-pass.webp" data-label="Testbench, design, and simulation log"></div>
             <figcaption>EDA Playground: the testbench (left), my <code>dotprod_mod</code> design (right), and the log reporting all four tests passed.</figcaption>
           </figure>
-          <figure class="dp-media card dp-wide dp-gap">
+          <figure class="dp-media card dp-wide dp-gap" id="waveform">
             <div class="media-slot" data-kind="image" data-src="assets/discovery/sim-waveform.webp" data-label="EPWave waveform"></div>
             <figcaption>EPWave: <code>acc</code> steps 0 → 6 → 14 → 19 → 25 and <code>done</code> goes high. The next test then climbs 225 → 450 → 675 → 900. Click to enlarge.</figcaption>
           </figure>
@@ -745,29 +746,42 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
       })();
 
 
-      // Presentation navigator: highlight the current part and jump with keys 1–6.
+      // Presentation navigator.
+      // Keys 1–6 jump to the six talk sections; → / n and ← / p step through every stop,
+      // including the design diagram and the waveform.
       (function(){
         const links=[...document.querySelectorAll('.dp-presenter a')];
         if(!links.length) return;
-        // detail sections between Progress and Successes count as part of Progress
-        const map={idea:1, progress:2, architecture:2, verification:2, fpga:2, outcomes:3, demo:4, skills:5, thoughts:6};
-        const setActive=n=>links.forEach(l=>l.classList.toggle('is-active', +l.dataset.step===n));
-        const ids=Object.keys(map).map(id=>document.getElementById(id)).filter(Boolean);
+        const stops=links.map(l=>document.getElementById(l.dataset.stop));
+        const main=links.filter(l=>!l.classList.contains('dp-sub-stop'));
+        const top=el=>el.getBoundingClientRect().top+window.scrollY;
+        const fpga=document.getElementById('fpga');
+        const iProgress=links.findIndex(l=>l.dataset.stop==='progress');
+        const iWave=links.findIndex(l=>l.dataset.stop==='waveform');
+        let current=0;
         const onScroll=()=>{
-          const y=window.scrollY + window.innerHeight*0.3;
-          let cur=0;
-          ids.forEach(sec=>{ if(sec.offsetTop<=y) cur=map[sec.id]; });
-          setActive(cur);
+          const y=window.scrollY+window.innerHeight*0.6;
+          let r=0; stops.forEach((el,i)=>{ if(el && top(el)<=y) r=i; });
+          current=r;
+          // past the waveform but still in the FPGA details: highlight Progress
+          const hi=(r===iWave && fpga && top(fpga)<=window.scrollY+window.innerHeight*0.35) ? iProgress : r;
+          links.forEach((l,i)=>l.classList.toggle('is-active', i===hi));
         };
-        window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+        window.addEventListener('scroll', onScroll, {passive:true}); window.addEventListener('load', onScroll); onScroll();
+        const go=i=>{
+          const el=stops[i]; if(!el) return;
+          const isFigure=links[i].classList.contains('dp-sub-stop');
+          el.scrollIntoView({behavior:'smooth', block: isFigure ? 'center' : 'start'});
+          if(isFigure){ el.classList.remove('dp-flash'); void el.offsetWidth; el.classList.add('dp-flash'); }
+        };
+        links.forEach((l,i)=>l.addEventListener('click', e=>{ e.preventDefault(); history.replaceState(null,'',l.getAttribute('href')); go(i); }));
         document.addEventListener('keydown', e=>{
           if(e.metaKey||e.ctrlKey||e.altKey) return;
-          const t=e.target; if(t && (t.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(t.tagName))) return;
+          const t=e.target; if(t && (t.isContentEditable || /INPUT|TEXTAREA|SELECT|VIDEO/.test(t.tagName))) return;
           const n=parseInt(e.key,10);
-          if(n>=1 && n<=links.length){
-            e.preventDefault();
-            document.querySelector(links[n-1].getAttribute('href')).scrollIntoView({behavior:'smooth'});
-          }
+          if(n>=1 && n<=main.length){ e.preventDefault(); go(links.indexOf(main[n-1])); return; }
+          if(e.key==='ArrowRight' || e.key==='n'){ e.preventDefault(); go(Math.min(current+1, links.length-1)); }
+          if(e.key==='ArrowLeft' || e.key==='p'){ e.preventDefault(); go(Math.max(current-1, 0)); }
         });
       })();
 
