@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=39">
+    <link rel="stylesheet" href="styles.css?v=40">
   </head>
   <body>
     <header class="site-header">
@@ -25,6 +25,17 @@
         </nav>
       </div>
     </header>
+
+    <nav class="dp-presenter" aria-label="Presentation sections">
+      <div class="dp-presenter-inner">
+        <a href="#idea" data-step="1"><span>1</span>Idea</a>
+        <a href="#progress" data-step="2"><span>2</span>Progress</a>
+        <a href="#outcomes" data-step="3"><span>3</span>Successes &amp; Failures</a>
+        <a href="#demo" data-step="4"><span>4</span>Demo</a>
+        <a href="#skills" data-step="5"><span>5</span>Skills</a>
+        <a href="#thoughts" data-step="6"><span>6</span>Final Thoughts</a>
+      </div>
+    </nav>
 
     <main class="discovery">
       <!-- ============================ Hero ============================ -->
@@ -544,11 +555,15 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
             <div class="card dp-card dp-challenge">
               <h3 class="card-title">Challenges, decisions, and solutions</h3>
               <ul class="points">
+                <li><strong>Simulation vs. a real board.</strong> My testbench fed in new inputs every clock cycle. At 100 MHz, the board would finish all four MACs in 40 ns, far faster than anyone can flip switches. I added an <code>enable</code> input tied to the center button, so each press runs exactly one step.</li>
+                <li><strong>Mechanical buttons “bounce.”</strong> One press can look like several, which would run several MACs at once. I added a debouncer module for each button so one press counts as exactly one action.</li>
+                <li><strong>Switches can change mid-read.</strong> A switch flipped right as the clock samples it can give an unstable value. Each switch passes through two flip-flops in a row (a two-stage synchronizer) so it settles before it’s used. I also mapped every signal to a physical pin with the Basys 3 constraints (XDC) file.</li>
+                <li><strong>Vivado doesn’t run on a Mac.</strong> I set up an Ubuntu Linux virtual machine with UTM on my MacBook and ran Vivado 2023.2 inside it, then troubleshot the VM, the board’s power, and the USB connection before the FPGA would program.</li>
+              </ul>
+              <h4 class="dp-also">Also along the way</h4>
+              <ul class="points">
                 <li><strong>Starting from zero.</strong> I had no hardware background, so I spent October learning digital logic and SystemVerilog before designing anything.</li>
                 <li><strong>Thinking in hardware, not Java.</strong> I had to stop picturing code that runs line by line and start picturing circuits that all run at once on each clock edge.</li>
-                <li><strong>Vivado doesn’t run on a Mac.</strong> I set up an Ubuntu Linux virtual machine with UTM on my MacBook and ran Vivado 2023.2 inside it, then troubleshot the VM, the board’s power, and the USB connection before the FPGA would program.</li>
-                <li><strong>Adapting simulated circuitry to physical hardware.</strong> In simulation, inputs change cleanly on the clock. On a real board they don’t, so I mapped every signal to a physical pin with the Basys 3 constraints (XDC) file and passed each switch through two flip-flops to synchronize it to the clock.</li>
-                <li><strong>Mechanical buttons “bounce.”</strong> One press can look like several, which would run several MACs at once. I added a debouncer module for each button so one press counts as exactly one action.</li>
                 <li><strong>Picking the accumulator width.</strong> An 8-bit register overflows at 255, but the largest possible answer is 900. I worked out the worst case and used 10 bits.</li>
                 <li><strong>Stopping at the right time.</strong> The circuit has to ignore extra presses after the fourth MAC. A 2-bit counter and done flag handle this, and I tested it in both simulation and hardware.</li>
               </ul>
@@ -729,6 +744,33 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
         });
       })();
 
+
+      // Presentation navigator: highlight the current part and jump with keys 1–6.
+      (function(){
+        const links=[...document.querySelectorAll('.dp-presenter a')];
+        if(!links.length) return;
+        // detail sections between Progress and Successes count as part of Progress
+        const map={idea:1, progress:2, architecture:2, verification:2, fpga:2, outcomes:3, demo:4, skills:5, thoughts:6};
+        const setActive=n=>links.forEach(l=>l.classList.toggle('is-active', +l.dataset.step===n));
+        const ids=Object.keys(map).map(id=>document.getElementById(id)).filter(Boolean);
+        const onScroll=()=>{
+          const y=window.scrollY + window.innerHeight*0.3;
+          let cur=0;
+          ids.forEach(sec=>{ if(sec.offsetTop<=y) cur=map[sec.id]; });
+          setActive(cur);
+        };
+        window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+        document.addEventListener('keydown', e=>{
+          if(e.metaKey||e.ctrlKey||e.altKey) return;
+          const t=e.target; if(t && (t.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(t.tagName))) return;
+          const n=parseInt(e.key,10);
+          if(n>=1 && n<=links.length){
+            e.preventDefault();
+            document.querySelector(links[n-1].getAttribute('href')).scrollIntoView({behavior:'smooth'});
+          }
+        });
+      })();
+
       // Media slots: show the photo/video if the file exists, otherwise a labelled placeholder.
       document.querySelectorAll('.media-slot').forEach(slot => {
         const placeholder = () => {
@@ -747,7 +789,7 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
           if(slot.dataset.poster) node.poster = slot.dataset.poster;
         } else {
           node = document.createElement('img');
-          node.loading = 'lazy';
+          node.loading = 'eager'; // eager so section positions don't shift while jumping between parts
           node.alt = slot.dataset.label || '';
           // clicking a screenshot opens it full size
           node.addEventListener('click', () => window.open(node.src, '_blank', 'noopener'));
