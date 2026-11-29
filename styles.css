@@ -429,3 +429,6 @@ h1, h2, h3{line-height:1.2; margin:0}
 .dp-gallery-2 .media-slot img{max-height:100%; width:auto; max-width:100%; object-fit:contain}
 .dp-gallery-2 .media-slot.is-empty{aspect-ratio:16 / 10}
 @media (max-width:640px){ .dp-gallery-2{grid-template-columns:1fr} }
+/* featured Discovery card: show the whole board photo so every LED is visible */
+.featured-media.is-contain{background:#2a2622; padding:16px}
+.featured-media.is-contain img{object-fit:contain; height:auto; border-radius:10px}
