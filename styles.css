@@ -551,3 +551,19 @@ h1, h2, h3{line-height:1.2; margin:0}
 }
 @media (max-width:900px){ .dp-code{grid-template-columns:minmax(0, 1fr)} }
 @media (max-width:640px){ .dp-grid-2, .dp-gallery, .dp-split{grid-template-columns:minmax(0, 1fr)} }
+
+/* Final thoughts: path of next steps */
+.dp-path{list-style:none; padding:0; margin:0 0 20px; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; counter-reset:path}
+.dp-path li{position:relative; padding:20px 22px}
+.dp-path li:not(:last-child)::after{content:"→"; position:absolute; right:-14px; top:50%; transform:translateY(-50%); color:var(--gold); font-weight:600; font-size:18px; z-index:1}
+.dp-path .card-title{font-size:17px; margin-top:8px}
+.dp-path-step{font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted)}
+.dp-path-goal{background:var(--accent); border-color:transparent}
+.dp-path-goal .card-title, .dp-path-goal .card-text, .dp-path-goal .dp-path-step{color:var(--bg)}
+.dp-path-goal .card-title{font-family:'Playfair Display', Georgia, serif; font-size:26px}
+.dp-continue{max-width:720px}
+@media (max-width:900px){
+  .dp-path{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .dp-path li::after{display:none}
+}
+@media (max-width:640px){ .dp-path{grid-template-columns:minmax(0, 1fr)} }

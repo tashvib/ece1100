@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=38">
+    <link rel="stylesheet" href="styles.css?v=39">
   </head>
   <body>
     <header class="site-header">
@@ -659,25 +659,35 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
             <h2>Final Thoughts &amp; Future Directions</h2>
             <p class="section-sub">My overall experience and where I want to take it next.</p>
           </div>
-          <div class="dp-split">
-            <div class="prose">
-              <p>Seeing the LEDs light up with exactly the number my simulation predicted was the most satisfying part of the project. It made the connection between a few lines of code and a physical circuit feel real.</p>
-              <p>The project strengthened my interest in my threads, <strong>Computing Hardware &amp; Emerging Architectures (CHEA)</strong> and <strong>Systems &amp; Architecture</strong>. Building one MAC unit showed me why AI chips are designed the way they are: reusing hardware saves area but takes more clock cycles, and every register has to be sized for the worst case.</p>
-              <p>It also connects directly to my other work, including the RISC-V CPU I designed for Silicon Jackets and my GPU cluster research with AI@GT.</p>
-            </div>
-            <div class="card dp-card">
-              <h3 class="card-title">If I continue this project</h3>
-              <ul class="points">
-                <li>Support longer vectors and wider, signed numbers.</li>
-                <li>Show the result in decimal on the board’s 7-segment display.</li>
-                <li>Put several MAC units side by side to compute in parallel, a first step toward a systolic array like the ones in TPUs.</li>
-              </ul>
-              <h3 class="card-title dp-gap-sm">Future directions</h3>
-              <ul class="points">
-                <li><strong>VLSI design:</strong> take designs like this past the FPGA to a physical chip layout, building on the RTL-to-GDSII flow from my RISC-V CPU.</li>
-                <li><strong>Tiny Tapeout:</strong> a program that lets students manufacture a small design on a real shared chip, a natural next step for this accelerator.</li>
-              </ul>
-            </div>
+          <ol class="dp-path">
+            <li class="card">
+              <span class="dp-path-step">Where I am</span>
+              <h3 class="card-title">Hooked on AI hardware</h3>
+              <p class="card-text">Building a MAC unit myself made specialized AI hardware feel real, and it confirmed my choice of the <strong>Computing Hardware &amp; Emerging Architectures (CHEA)</strong> thread.</p>
+            </li>
+            <li class="card">
+              <span class="dp-path-step">Next course</span>
+              <h3 class="card-title">ECE 4804A: VLSI Design, Theory to Tape-out</h3>
+              <p class="card-text">I can now design the circuit behind an AI accelerator. Next I want to learn how it’s built and optimized in silicon.</p>
+            </li>
+            <li class="card">
+              <span class="dp-path-step">Next project</span>
+              <h3 class="card-title">From FPGA to ASIC with Tiny Tapeout</h3>
+              <p class="card-text">Turn this design into a real chip through Tiny Tapeout, get the fabricated chip back, and test my own circuit on it.</p>
+            </li>
+            <li class="card dp-path-goal">
+              <span class="dp-path-step">Where I’m headed</span>
+              <h3 class="card-title">Chip design</h3>
+              <p class="card-text">This project gave me a clear direction within ECE.</p>
+            </li>
+          </ol>
+          <div class="card dp-card dp-continue">
+            <h3 class="card-title">If I keep building on this accelerator</h3>
+            <ul class="points">
+              <li>Support longer vectors and wider, signed numbers.</li>
+              <li>Show the result in decimal on the board’s 7-segment display.</li>
+              <li>Put several MAC units side by side to compute in parallel, a first step toward a systolic array like the ones in TPUs.</li>
+            </ul>
           </div>
           <div class="link-row dp-back">
             <a class="chip-link dp-internal" href="projects.html">← Back to all projects</a>
