@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=37">
+    <link rel="stylesheet" href="styles.css?v=38">
   </head>
   <body>
     <header class="site-header">
@@ -42,13 +42,11 @@
           <ul class="tag-list">
             <li>SystemVerilog</li><li>Vivado 2023.2</li><li>Basys 3 (Artix-7)</li><li>EDA Playground</li><li>EPWave</li>
           </ul>
-          <nav class="dp-toc" aria-label="On this page">
-            <a href="#overview">Overview</a>
-            <a href="#idea">1 · Idea</a>
-            <a href="#progress">2 · Progress</a>
-            <a href="#outcomes">3 · Successes &amp; Challenges</a>
-            <a href="#skills">4 · ECE Skills</a>
-            <a href="#thoughts">5 · Final Thoughts</a>
+          <nav class="dp-toc-groups" aria-label="On this page">
+            <a class="dp-toc-overview" href="#overview">Overview</a>
+            <div class="dp-toc-group"><a href="#the-problem"><span>01</span> The Problem</a><div><a href="#idea">Discovery Project Idea</a></div></div>
+            <div class="dp-toc-group"><a href="#the-process"><span>02</span> The Process</a><div><a href="#progress">Project Progress</a><a href="#architecture">Hardware Architecture &amp; SystemVerilog</a><a href="#verification">Simulation &amp; Verification</a><a href="#fpga">FPGA Implementation</a><a href="#outcomes">Successes &amp; Failures</a></div></div>
+            <div class="dp-toc-group"><a href="#the-outcome"><span>03</span> The Outcome</a><div><a href="#demo">Physical Demonstration</a><a href="#skills">ECE Skills Gained</a><a href="#thoughts">Final Thoughts &amp; Future Directions</a></div></div>
           </nav>
         </div>
       </section>
@@ -69,24 +67,31 @@
               <p>The results matched at every stage. For the inputs (2, 4, 1, 3) and weights (3, 2, 5, 2), the expected answer is 2·3 + 4·2 + 1·5 + 3·2 = 25, and the board’s LEDs showed exactly 25. The design used 57 lookup tables and 104 flip-flops, about 0.3% of the chip, and met timing with 4.769 ns of slack at the board’s 100 MHz clock. I also ran two extra hardware tests. In the first, the result stayed at 25 after it finished, even when I changed the switches or pressed the button again. In the second, I set every input to 15 to produce the worst case, 900, which proved my 10-bit accumulator never overflows.</p>
               <p>This project taught me how a circuit that does arithmetic also has to know <em>when</em> to do it, and it gave me hands-on experience with the complete path from code to working hardware.</p>
             </div>
-            <figure class="dp-media dp-media-hero card">
-              <div class="media-slot" data-kind="video" data-src="assets/discovery/01_FPGA_Demonstration.mp4" data-poster="assets/discovery/01_FPGA_Demonstration.jpg" data-label="Full demonstration video"></div>
-              <figcaption><strong>Demonstration.</strong> Reset, Start, then four presses of the center button: 6 → 14 → 19 → 25. The done LED lights after the fourth MAC.</figcaption>
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-02-result-25.webp" data-label="LEDs showing 25 and done"></div>
+              <figcaption><strong>The result.</strong> LD4, LD3, and LD0 show 25 in binary, and LD15 shows the calculation is done. <a href="#demo">Watch the demo ↓</a></figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <!-- ============================ 1. Idea ============================ -->
-      <section id="idea" class="section">
+      <!-- ============================ 01 — The Problem ============================ -->
+      <section id="the-problem" class="dp-group">
         <div class="wrap">
-          <div class="section-head dp-part-head">
-            <span class="dp-part-num" aria-hidden="true">1</span>
-            <div>
-              <div class="eyebrow">Part 1 · The Problem</div>
-              <h2>Discovery Project Idea</h2>
-              <p class="section-sub">Why I chose to build a dot-product accelerator.</p>
-            </div>
+          <div class="dp-group-num">01</div>
+          <div>
+            <h2 class="dp-group-title">The Problem</h2>
+            <p class="dp-group-sub">What I wanted to build, and why.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="idea" class="section dp-sub">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">01 · The Problem</div>
+            <h2>Discovery Project Idea</h2>
+            <p class="section-sub">Why I chose to build a dot-product accelerator.</p>
           </div>
           <div class="dp-split">
             <div class="prose">
@@ -102,16 +107,23 @@
         </div>
       </section>
 
-      <!-- ============================ 2. Progress ============================ -->
-      <section id="progress" class="section">
+      <!-- ============================ 02 — The Process ============================ -->
+      <section id="the-process" class="dp-group">
         <div class="wrap">
-          <div class="section-head dp-part-head">
-            <span class="dp-part-num" aria-hidden="true">2</span>
-            <div>
-              <div class="eyebrow">Part 2 · The Process</div>
-              <h2>Project Progress</h2>
-              <p class="section-sub">From my proposal on September 29 to a working circuit on November 28.</p>
-            </div>
+          <div class="dp-group-num">02</div>
+          <div>
+            <h2 class="dp-group-title">The Process</h2>
+            <p class="dp-group-sub">How I learned, designed, verified, and built it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="progress" class="section dp-sub">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">02 · The Process</div>
+            <h2>Project Progress</h2>
+            <p class="section-sub">From my proposal on September 29 to a working circuit on November 28.</p>
           </div>
           <p class="dp-intro">I started this project with no hardware background. Most of my programming experience was in Java. This timeline shows how I went from my proposal on September 29 to a working circuit on November 28.</p>
           <div class="dp-phases">
@@ -155,92 +167,7 @@
               <div class="prose dp-phase-text">
                 <p>I learned how multiply-accumulate (MAC) units work and designed my architecture: two 4-bit unsigned inputs, an 8-bit product, a 10-bit accumulator, and control logic that manages four operations. I chose to reuse one multiplier and adder instead of building four, which taught me the trade-off between hardware cost and speed.</p>
               </div>
-            <div class="dp-evidence">
-              <figure class="card dp-diagram">
-                <svg viewBox="0 0 860 300" role="img" aria-labelledby="dp-arch-title dp-arch-desc">
-                  <title id="dp-arch-title">Accelerator block diagram</title>
-                  <desc id="dp-arch-desc">Switches SW3 to SW0 and SW7 to SW4 supply two 4-bit numbers to a 4 by 4 multiplier. Its 8-bit product goes to a 10-bit adder whose output is stored in the accumulator register. The register feeds back into the adder and drives LEDs LD9 to LD0. A control unit driven by the Reset, Start, and MAC buttons counts four operations, enables the accumulator, and lights the done LED, LD15.</desc>
-                  <defs>
-                    <marker id="dp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                      <path d="M0 0 L10 5 L0 10 z" class="dp-svg-arrowhead"/>
-                    </marker>
-                  </defs>
-                  <!-- inputs -->
-                  <rect x="10" y="40" width="130" height="44" rx="10" class="dp-svg-io"/>
-                  <text x="75" y="60" class="dp-svg-t">x: SW3–SW0</text>
-                  <text x="75" y="76" class="dp-svg-s">input, 4 bits</text>
-                  <rect x="10" y="110" width="130" height="44" rx="10" class="dp-svg-io"/>
-                  <text x="75" y="130" class="dp-svg-t">w: SW7–SW4</text>
-                  <text x="75" y="146" class="dp-svg-s">weight, 4 bits</text>
-                  <!-- multiplier -->
-                  <rect x="200" y="65" width="120" height="64" rx="10" class="dp-svg-block"/>
-                  <text x="260" y="94" class="dp-svg-t">Multiplier</text>
-                  <text x="260" y="112" class="dp-svg-s">4 × 4 → 8 bits</text>
-                  <path d="M140 62 H170 V85 H198" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
-                  <path d="M140 132 H170 V109 H198" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
-                  <!-- adder -->
-                  <rect x="380" y="65" width="110" height="64" rx="10" class="dp-svg-block"/>
-                  <text x="435" y="94" class="dp-svg-t">Adder</text>
-                  <text x="435" y="112" class="dp-svg-s">10 bits</text>
-                  <path d="M320 97 H378" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
-                  <!-- accumulator -->
-                  <rect x="550" y="65" width="130" height="64" rx="10" class="dp-svg-block dp-svg-key"/>
-                  <text x="615" y="94" class="dp-svg-t">Accumulator</text>
-                  <text x="615" y="112" class="dp-svg-s">10-bit register</text>
-                  <path d="M490 97 H548" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
-                  <!-- feedback -->
-                  <path d="M615 65 V30 H435 V63" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
-                  <text x="525" y="22" class="dp-svg-s">running sum fed back</text>
-                  <!-- LEDs -->
-                  <rect x="730" y="65" width="120" height="64" rx="10" class="dp-svg-io"/>
-                  <text x="790" y="94" class="dp-svg-t">LD9–LD0</text>
-                  <text x="790" y="112" class="dp-svg-s">result in binary</text>
-                  <path d="M680 97 H728" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
-                  <!-- control -->
-                  <rect x="4" y="214" width="142" height="64" rx="10" class="dp-svg-io"/>
-                  <text x="75" y="236" class="dp-svg-t">Debounced buttons</text>
-                  <text x="75" y="253" class="dp-svg-s">Reset · Start</text>
-                  <text x="75" y="268" class="dp-svg-s">MAC (center)</text>
-                  <rect x="380" y="214" width="300" height="64" rx="10" class="dp-svg-block dp-svg-ctrl"/>
-                  <text x="530" y="240" class="dp-svg-t">Control unit</text>
-                  <text x="530" y="258" class="dp-svg-s">counts 4 MACs · enables accumulator · sets done</text>
-                  <path d="M140 246 H378" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
-                  <path d="M615 214 V131" class="dp-svg-wire dp-svg-dash" marker-end="url(#dp-arrow)"/>
-                  <text x="622" y="180" class="dp-svg-s dp-svg-left">enable / clear</text>
-                  <rect x="730" y="214" width="120" height="64" rx="10" class="dp-svg-io"/>
-                  <text x="790" y="243" class="dp-svg-t">LD15</text>
-                  <text x="790" y="261" class="dp-svg-s">done</text>
-                  <path d="M680 246 H728" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
-                </svg>
-                <figcaption>One multiplier and one adder are shared across all four steps; the accumulator holds the running sum.</figcaption>
-              </figure>
-
-              <div class="dp-grid-2">
-                <div class="card dp-card">
-                  <h3 class="card-title">Board controls</h3>
-                  <table class="dp-table">
-                    <thead><tr><th>Board input / output</th><th>Role</th></tr></thead>
-                    <tbody>
-                      <tr><td>SW3–SW0</td><td>Input <em>x</em> (4-bit unsigned)</td></tr>
-                      <tr><td>SW7–SW4</td><td>Weight <em>w</em> (4-bit unsigned)</td></tr>
-                      <tr><td>Upper button</td><td>Reset: clear accumulator and done</td></tr>
-                      <tr><td>Left button</td><td>Start a new dot product</td></tr>
-                      <tr><td>Center button</td><td>Perform one MAC operation</td></tr>
-                      <tr><td>LD9–LD0</td><td>Accumulated result in binary</td></tr>
-                      <tr><td>LD15</td><td>Done: all four MACs complete</td></tr>
-                    </tbody>
-                  </table>
-                  <p class="card-text dp-note">Each button passes through its own debouncer module, so one physical press counts as exactly one action. Each switch passes through two flip-flops that synchronize it to the clock.</p>
-                </div>
-                <div class="card dp-card">
-                  <h3 class="card-title">Why a 10-bit accumulator?</h3>
-                  <p class="card-text">The largest 4-bit unsigned number is 15, so the worst case is four products of 15 × 15:</p>
-                  <div class="dp-formula-eq dp-small">4 × (15 × 15) = 4 × 225 = 900</div>
-                  <p class="card-text">An 8-bit register tops out at 255 and would overflow on the second MAC. 900 needs 10 bits (2<sup>10</sup> = 1024), so the accumulator can never overflow.</p>
-                </div>
-              </div>
-
-            </div>
+              <a class="dp-see" href="#architecture">See Hardware Architecture &amp; SystemVerilog →</a>
             </div>
           </article>
           <article class="dp-phase" id="phase-5">
@@ -261,40 +188,7 @@
               <div class="prose dp-phase-text">
                 <p>I simulated the design on EDA Playground and viewed the signals in EPWave. All four tests passed, and the waveforms showed the accumulator holding and updating its value on each clock cycle.</p>
               </div>
-            <div class="dp-evidence">
-              <div class="card dp-card dp-trace">
-                <h3 class="card-title">Accumulator trace</h3>
-                <table class="dp-table">
-                  <thead><tr><th>Step</th><th>Accumulator + (x × w)</th><th>Result</th><th>LEDs (LD9–LD0)</th></tr></thead>
-                  <tbody id="mac-trace"></tbody>
-                </table>
-              </div>
-
-              <div class="dp-grid-2 dp-tests">
-                <div class="card dp-card">
-                  <h3 class="card-title">Four self-checking tests</h3>
-                  <ul class="points">
-                    <li><strong>Normal dot product:</strong> 2·3 + 4·2 + 1·5 + 3·2 = 25. Also checks that a pause doesn't update the sum and that a fifth pair is ignored.</li>
-                    <li><strong>Maximum value:</strong> four 15 × 15 products reach 900 without overflow.</li>
-                    <li><strong>All zeros:</strong> the result stays 0.</li>
-                    <li><strong>Reset:</strong> clears the accumulator and stops the calculation.</li>
-                  </ul>
-                </div>
-                <div class="card dp-card dp-pass">
-                  <div class="dp-pass-badge">ALL TESTS PASSED</div>
-                  <p class="card-text">Simulated with Aldec Riviera-PRO on EDA Playground. Every test checks the accumulator and done flag against the expected value after each clock cycle.</p>
-                </div>
-              </div>
-              <figure class="dp-media card dp-wide">
-                <div class="media-slot" data-kind="image" data-src="assets/discovery/sim-testbench-pass.webp" data-label="Testbench, design, and simulation log"></div>
-                <figcaption>EDA Playground: the testbench (left), my <code>dotprod_mod</code> design (right), and the log reporting all four tests passed.</figcaption>
-              </figure>
-              <figure class="dp-media card dp-wide dp-gap">
-                <div class="media-slot" data-kind="image" data-src="assets/discovery/sim-waveform.webp" data-label="EPWave waveform"></div>
-                <figcaption>EPWave: <code>acc</code> steps 0 → 6 → 14 → 19 → 25 and <code>done</code> goes high. The next test then climbs 225 → 450 → 675 → 900. Click to enlarge.</figcaption>
-              </figure>
-
-            </div>
+              <a class="dp-see" href="#verification">See Simulation &amp; Verification →</a>
             </div>
           </article>
           <article class="dp-phase" id="phase-7">
@@ -305,66 +199,7 @@
               <div class="prose dp-phase-text">
                 <p>In Vivado, I mapped my signals to the board’s pins, then synthesized, placed and routed, timed, and generated a bitstream. After troubleshooting my Linux virtual machine, the board’s power, and the USB connection, I programmed the FPGA. The LEDs stepped through 6, 14, 19, and 25, matching my hand calculation and simulation. That completed my main goal: turning a math operation into a working physical circuit.</p>
               </div>
-            <div class="dp-evidence">
-              <figure class="dp-media card dp-wide dp-schematic">
-                <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-schematic-top.webp" data-label="Top-level synthesized schematic"></div>
-                <figcaption><strong>The circuit Vivado built from my code</strong> (top level, 49 cells). Left to right: input buffers for the clock, switches, and buttons; two flip-flops per switch (<code>sw_sync1</code>, <code>sw_sync2</code>) that synchronize the inputs to the clock; debouncers for the Start, MAC, and Reset buttons; the <code>accelerator</code> block; and output buffers driving the 16 LEDs. Click to enlarge.</figcaption>
-              </figure>
-              <figure class="dp-media card dp-wide dp-schematic">
-                <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-schematic-accelerator.webp" data-label="Accelerator synthesized schematic"></div>
-                <figcaption><strong>Inside the <code>accelerator</code> block</strong> (50 cells), matching my block diagram. Top left: the 2-bit counter (<code>count_reg</code>) and the <code>running</code> and <code>done</code> flags that form the control unit. Left and bottom: the 4 × 4 multiplier, built from lookup tables and carry chains (<code>product</code> cells). Bottom right: the 10-bit adder (<code>acc0_carry</code>). Right edge: the ten flip-flops of the accumulator register (<code>acc_reg[0]</code>–<code>acc_reg[9]</code>). Click to enlarge.</figcaption>
-              </figure>
-              <figure class="dp-media card dp-schematic dp-map">
-                <div class="media-slot" data-kind="image" data-src="assets/discovery/schematic-region-map.webp" data-label="Simplified map of the accelerator schematic"></div>
-                <figcaption><strong>Simplified map of the schematic above.</strong> I grouped the real cells into four regions: (1) control logic, (2) the multiplier, (3) the adder, and (4) the registers that hold the running sum and the done flag. The adder’s output loops back into the registers, which is the “accumulate” in multiply-accumulate.</figcaption>
-              </figure>
-              <div class="dp-gallery dp-gallery-2">
-                <figure class="dp-media card">
-                  <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-sources.webp" data-label="Vivado source hierarchy"></div>
-                  <figcaption><strong>Project.</strong> The top-level module <code>basys3_top</code> connects my accelerator to the board’s switches, buttons, and LEDs.</figcaption>
-                </figure>
-                <figure class="dp-media card">
-                  <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-synthesis.webp" data-label="Synthesized design"></div>
-                  <figcaption><strong>Synthesis.</strong> Vivado turns the code into a netlist: the <code>dotprod_mod</code> accelerator plus three button debouncers.</figcaption>
-                </figure>
-                <figure class="dp-media card">
-                  <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-utilization.webp" data-label="Utilization report"></div>
-                  <figcaption><strong>Utilization.</strong> 57 LUTs (0.27%) and 104 flip-flops (0.25%) of the Artix-7 XC7A35T.</figcaption>
-                </figure>
-                <figure class="dp-media card">
-                  <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-implementation-timing.webp" data-label="Implemented design and timing summary"></div>
-                  <figcaption><strong>Implementation and timing.</strong> Worst setup slack is +4.769 ns and worst hold slack +0.121 ns, with 0 failing endpoints out of 178. All timing constraints are met.</figcaption>
-                </figure>
-                <figure class="dp-media card">
-                  <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-bitstream.webp" data-label="Bitstream generation completed"></div>
-                  <figcaption><strong>Bitstream.</strong> Vivado generates the configuration file that programs the FPGA.</figcaption>
-                </figure>
-                <figure class="dp-media card">
-                  <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-hardware-manager.webp" data-label="Hardware Manager"></div>
-                  <figcaption><strong>Programming.</strong> Hardware Manager loads <code>basys3_top.bit</code> onto the board’s xc7a35t.</figcaption>
-                </figure>
-              </div>
-
-              <h4 class="dp-evidence-head">On the hardware</h4>
-              <div class="dp-gallery">
-                <figure class="dp-media card">
-                  <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-01-board.webp" data-label="Photo: entire Basys 3 board"></div>
-                  <figcaption>The Digilent Basys 3 board: 16 switches, 5 pushbuttons, 16 LEDs, and the micro-USB port for power and programming.</figcaption>
-                </figure>
-                <figure class="dp-media card">
-                  <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-02-result-25.webp" data-label="Photo: LEDs showing 25 and done"></div>
-                  <figcaption>Final result: LD4, LD3, and LD0 are lit (binary 0000011001 = 25), and LD15 shows the calculation is done.</figcaption>
-                </figure>
-                <figure class="dp-media card">
-                  <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-03-chip.webp" data-label="Photo: Artix-7 chip close-up"></div>
-                  <figcaption>The AMD Artix-7 XC7A35T FPGA that holds my circuit, next to the board’s 100 MHz clock input.</figcaption>
-                </figure>
-                <figure class="dp-media card">
-                  <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-04-setup.webp" data-label="Photo: Basys 3 connected to my laptop"></div>
-                  <figcaption>My development setup: the Basys 3 connected to my laptop over USB, which powers the board and programs it from Vivado.</figcaption>
-                </figure>
-              </div>
-            </div>
+              <a class="dp-see" href="#fpga">See FPGA Implementation and Physical Demonstration →</a>
             </div>
           </article>
           </div>
@@ -385,16 +220,315 @@
         </div>
       </section>
 
-      <!-- ============================ 3. Outcomes ============================ -->
-      <section id="outcomes" class="section">
+      <section id="architecture" class="section dp-sub">
         <div class="wrap">
-          <div class="section-head dp-part-head">
-            <span class="dp-part-num" aria-hidden="true">3</span>
-            <div>
-              <div class="eyebrow">Part 3 · The Outcome</div>
-              <h2>Successes and Challenges</h2>
-              <p class="section-sub">What worked, what got in the way, and how I handled it.</p>
+          <div class="section-head">
+            <div class="eyebrow">02 · The Process</div>
+            <h2>Hardware Architecture &amp; SystemVerilog Implementation</h2>
+            <p class="section-sub">The circuit I designed, how the files fit together, and the code behind it.</p>
+          </div>
+          <figure class="card dp-diagram">
+            <svg viewBox="0 0 860 300" role="img" aria-labelledby="dp-arch-title dp-arch-desc">
+              <title id="dp-arch-title">Accelerator block diagram</title>
+              <desc id="dp-arch-desc">Switches SW3 to SW0 and SW7 to SW4 supply two 4-bit numbers to a 4 by 4 multiplier. Its 8-bit product goes to a 10-bit adder whose output is stored in the accumulator register. The register feeds back into the adder and drives LEDs LD9 to LD0. A control unit driven by the Reset, Start, and MAC buttons counts four operations, enables the accumulator, and lights the done LED, LD15.</desc>
+              <defs>
+                <marker id="dp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" class="dp-svg-arrowhead"/>
+                </marker>
+              </defs>
+              <!-- inputs -->
+              <rect x="10" y="40" width="130" height="44" rx="10" class="dp-svg-io"/>
+              <text x="75" y="60" class="dp-svg-t">x: SW3–SW0</text>
+              <text x="75" y="76" class="dp-svg-s">input, 4 bits</text>
+              <rect x="10" y="110" width="130" height="44" rx="10" class="dp-svg-io"/>
+              <text x="75" y="130" class="dp-svg-t">w: SW7–SW4</text>
+              <text x="75" y="146" class="dp-svg-s">weight, 4 bits</text>
+              <!-- multiplier -->
+              <rect x="200" y="65" width="120" height="64" rx="10" class="dp-svg-block"/>
+              <text x="260" y="94" class="dp-svg-t">Multiplier</text>
+              <text x="260" y="112" class="dp-svg-s">4 × 4 → 8 bits</text>
+              <path d="M140 62 H170 V85 H198" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
+              <path d="M140 132 H170 V109 H198" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
+              <!-- adder -->
+              <rect x="380" y="65" width="110" height="64" rx="10" class="dp-svg-block"/>
+              <text x="435" y="94" class="dp-svg-t">Adder</text>
+              <text x="435" y="112" class="dp-svg-s">10 bits</text>
+              <path d="M320 97 H378" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
+              <!-- accumulator -->
+              <rect x="550" y="65" width="130" height="64" rx="10" class="dp-svg-block dp-svg-key"/>
+              <text x="615" y="94" class="dp-svg-t">Accumulator</text>
+              <text x="615" y="112" class="dp-svg-s">10-bit register</text>
+              <path d="M490 97 H548" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
+              <!-- feedback -->
+              <path d="M615 65 V30 H435 V63" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
+              <text x="525" y="22" class="dp-svg-s">running sum fed back</text>
+              <!-- LEDs -->
+              <rect x="730" y="65" width="120" height="64" rx="10" class="dp-svg-io"/>
+              <text x="790" y="94" class="dp-svg-t">LD9–LD0</text>
+              <text x="790" y="112" class="dp-svg-s">result in binary</text>
+              <path d="M680 97 H728" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
+              <!-- control -->
+              <rect x="4" y="214" width="142" height="64" rx="10" class="dp-svg-io"/>
+              <text x="75" y="236" class="dp-svg-t">Debounced buttons</text>
+              <text x="75" y="253" class="dp-svg-s">Reset · Start</text>
+              <text x="75" y="268" class="dp-svg-s">MAC (center)</text>
+              <rect x="380" y="214" width="300" height="64" rx="10" class="dp-svg-block dp-svg-ctrl"/>
+              <text x="530" y="240" class="dp-svg-t">Control unit</text>
+              <text x="530" y="258" class="dp-svg-s">counts 4 MACs · enables accumulator · sets done</text>
+              <path d="M140 246 H378" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
+              <path d="M615 214 V131" class="dp-svg-wire dp-svg-dash" marker-end="url(#dp-arrow)"/>
+              <text x="622" y="180" class="dp-svg-s dp-svg-left">enable / clear</text>
+              <rect x="730" y="214" width="120" height="64" rx="10" class="dp-svg-io"/>
+              <text x="790" y="243" class="dp-svg-t">LD15</text>
+              <text x="790" y="261" class="dp-svg-s">done</text>
+              <path d="M680 246 H728" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
+            </svg>
+            <figcaption>One multiplier and one adder are shared across all four steps; the accumulator holds the running sum.</figcaption>
+          </figure>
+
+          <div class="dp-grid-2">
+            <div class="card dp-card">
+              <h3 class="card-title">Board controls</h3>
+              <table class="dp-table">
+                <thead><tr><th>Board input / output</th><th>Role</th></tr></thead>
+                <tbody>
+                  <tr><td>SW3–SW0</td><td>Input <em>x</em> (4-bit unsigned)</td></tr>
+                  <tr><td>SW7–SW4</td><td>Weight <em>w</em> (4-bit unsigned)</td></tr>
+                  <tr><td>Upper button</td><td>Reset: clear accumulator and done</td></tr>
+                  <tr><td>Left button</td><td>Start a new dot product</td></tr>
+                  <tr><td>Center button</td><td>Perform one MAC operation</td></tr>
+                  <tr><td>LD9–LD0</td><td>Accumulated result in binary</td></tr>
+                  <tr><td>LD15</td><td>Done: all four MACs complete</td></tr>
+                </tbody>
+              </table>
+              <p class="card-text dp-note">Each button passes through its own debouncer module, so one physical press counts as exactly one action. Each switch passes through two flip-flops that synchronize it to the clock.</p>
             </div>
+            <div class="card dp-card">
+              <h3 class="card-title">Why a 10-bit accumulator?</h3>
+              <p class="card-text">The largest 4-bit unsigned number is 15, so the worst case is four products of 15 × 15:</p>
+              <div class="dp-formula-eq dp-small">4 × (15 × 15) = 4 × 225 = 900</div>
+              <p class="card-text">An 8-bit register tops out at 255 and would overflow on the second MAC. 900 needs 10 bits (2<sup>10</sup> = 1024), so the accumulator can never overflow.</p>
+            </div>
+          </div>
+
+          <h3 class="dp-subhead">File structure</h3>
+          <div class="dp-grid-2 dp-files">
+            <div class="card dp-card">
+              <h3 class="card-title">Design hierarchy</h3>
+              <p class="card-text">How the modules fit together in Vivado: each instance name, then the module it uses. <code>step_button</code> is the center (MAC) button.</p>
+              <pre class="dp-tree"><code><span class="dp-tree-top">basys3_top</span>            <span class="c">top level</span>
+├── <b>accelerator</b>   <span class="c">dotprod_mod</span>
+├── <b>reset_button</b>  <span class="c">button_debounce</span>
+├── <b>start_button</b>  <span class="c">button_debounce</span>
+├── <b>step_button</b>   <span class="c">button_debounce</span>
+└── <b>sw_sync1/2</b>    <span class="c">switch synchronizers</span></code></pre>
+            </div>
+            <div class="card dp-card">
+              <h3 class="card-title">Project files</h3>
+              <ul class="dp-filelist">
+                <li><span class="dp-file">basys3_top.sv</span><span>Top level. Connects the board’s switches, buttons, and LEDs to the accelerator.</span></li>
+                <li><span class="dp-file">dotprod_mod</span><span>The accelerator: multiplier, adder, 10-bit accumulator, and control logic.</span></li>
+                <li><span class="dp-file">button_debounce</span><span>Turns each noisy button press into one clean pulse. Used three times.</span></li>
+                <li><span class="dp-file">Basys 3 XDC</span><span>Constraints file that maps every signal to a physical FPGA pin.</span></li>
+                <li><span class="dp-file">testbench.sv</span><span>Self-checking testbench (<code>dotprod_mod_tb</code>) run on EDA Playground.</span></li>
+              </ul>
+            </div>
+          </div>
+          <h3 class="dp-subhead">The SystemVerilog, explained</h3>
+          <div class="dp-code">
+            <div class="dp-code-panel">
+              <div class="dp-code-bar"><span class="dp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="dp-code-file">dotprod_mod · ports</span></div>
+              <pre><code><span class="k">module</span> dotprod_mod (
+  <span class="k">input</span>  <span class="t">logic</span>       clk,
+  <span class="k">input</span>  <span class="t">logic</span>       reset,
+  <span class="k">input</span>  <span class="t">logic</span>       start,
+  <span class="k">input</span>  <span class="t">logic</span>       enable,   <span class="c">// one MAC step (center button)</span>
+  <span class="k">input</span>  <span class="t">logic</span> <span class="n">[3:0]</span> x,        <span class="c">// input, SW3–SW0</span>
+  <span class="k">input</span>  <span class="t">logic</span> <span class="n">[3:0]</span> w,        <span class="c">// weight, SW7–SW4</span>
+  <span class="k">output</span> <span class="t">logic</span> <span class="n">[9:0]</span> acc,      <span class="c">// running sum, LD9–LD0</span>
+  <span class="k">output</span> <span class="t">logic</span>       done      <span class="c">// LD15</span>
+);</code></pre>
+            </div>
+            <div class="dp-code-notes">
+              <ol>
+                <li>Two 4-bit inputs come from the switches, so each can be 0–15.</li>
+                <li><code>enable</code> is one press of the center button: one multiply-accumulate step.</li>
+                <li><code>acc</code> is 10 bits wide so the worst case, 900, always fits.</li>
+                <li><code>done</code> drives LD15 once all four steps are finished.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="dp-code">
+            <div class="dp-code-panel">
+              <div class="dp-code-bar"><span class="dp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="dp-code-file">dotprod_mod · core logic (excerpt)</span></div>
+              <pre><code><span class="t">logic</span> <span class="n">[7:0]</span> product;
+<span class="t">logic</span> <span class="n">[1:0]</span> count;
+<span class="t">logic</span>       running;
+
+<span class="k">assign</span> product = x * w;   <span class="c">// combinational multiplier</span>
+
+<span class="k">always_ff</span> @(<span class="k">posedge</span> clk) <span class="k">begin</span>
+  <span class="k">if</span> (reset) <span class="k">begin</span>
+    acc     &lt;= <span class="n">'0</span>;
+    count   &lt;= <span class="n">'0</span>;
+    running &lt;= <span class="n">1'b0</span>;
+    done    &lt;= <span class="n">1'b0</span>;
+  <span class="k">end</span>
+  <span class="k">else if</span> (start) <span class="k">begin</span>
+    acc     &lt;= <span class="n">'0</span>;
+    count   &lt;= <span class="n">'0</span>;
+    running &lt;= <span class="n">1'b1</span>;
+    <span class="c">// ...</span></code></pre>
+            </div>
+            <div class="dp-code-notes">
+              <ol>
+                <li><code>assign product = x * w</code> is combinational: the multiplier’s output updates as soon as the switches change.</li>
+                <li><code>always_ff @(posedge clk)</code> is sequential: the registers only change on a clock edge. This is where the running total is stored.</li>
+                <li>Reset clears everything. Start clears the sum and counter and sets <code>running</code>, beginning a new dot product.</li>
+                <li>The rest of the block adds <code>product</code> to <code>acc</code> on each enabled step, counts to four, and sets <code>done</code>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="verification" class="section dp-sub">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">02 · The Process</div>
+            <h2>Simulation &amp; Verification</h2>
+            <p class="section-sub">Testing the design in SystemVerilog before touching hardware.</p>
+          </div>
+          <div class="card dp-card dp-trace">
+            <h3 class="card-title">Accumulator trace</h3>
+            <table class="dp-table">
+              <thead><tr><th>Step</th><th>Accumulator + (x × w)</th><th>Result</th><th>LEDs (LD9–LD0)</th></tr></thead>
+              <tbody id="mac-trace"></tbody>
+            </table>
+          </div>
+
+          <div class="dp-grid-2 dp-tests">
+            <div class="card dp-card">
+              <h3 class="card-title">Four self-checking tests</h3>
+              <ul class="points">
+                <li><strong>Normal dot product:</strong> 2·3 + 4·2 + 1·5 + 3·2 = 25. Also checks that a pause doesn't update the sum and that a fifth pair is ignored.</li>
+                <li><strong>Maximum value:</strong> four 15 × 15 products reach 900 without overflow.</li>
+                <li><strong>All zeros:</strong> the result stays 0.</li>
+                <li><strong>Reset:</strong> clears the accumulator and stops the calculation.</li>
+              </ul>
+            </div>
+            <div class="card dp-card dp-pass">
+              <div class="dp-pass-badge">ALL TESTS PASSED</div>
+              <p class="card-text">Simulated with Aldec Riviera-PRO on EDA Playground. Every test checks the accumulator and done flag against the expected value after each clock cycle.</p>
+            </div>
+          </div>
+          <div class="dp-code">
+            <div class="dp-code-panel">
+              <div class="dp-code-bar"><span class="dp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="dp-code-file">testbench.sv · test cases (excerpt)</span></div>
+              <pre><code><span class="c">// Reset and start a new dot product.</span>
+tick(<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>);
+tick(<span class="n">0</span>, <span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>);
+
+<span class="c">// Test 1: 2*3 + 4*2 + 1*5 + 3*2 = 25.</span>
+tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>,  <span class="n">6</span>, <span class="n">0</span>);
+tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">2</span>, <span class="n">14</span>, <span class="n">0</span>);
+tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">9</span>, <span class="n">9</span>, <span class="n">14</span>, <span class="n">0</span>); <span class="c">// Pause: no update.</span>
+tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">5</span>, <span class="n">19</span>, <span class="n">0</span>);
+tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">3</span>, <span class="n">2</span>, <span class="n">25</span>, <span class="n">1</span>);
+tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">9</span>, <span class="n">9</span>, <span class="n">25</span>, <span class="n">1</span>); <span class="c">// Ignore extra pair.</span>
+<span class="k">$display</span>(<span class="s">"PASS: normal dot product = %0d"</span>, acc);
+
+<span class="c">// Test 2: maximum possible result = 900.</span>
+tick(<span class="n">0</span>, <span class="n">1</span>, <span class="n">0</span>,  <span class="n">0</span>,  <span class="n">0</span>,   <span class="n">0</span>, <span class="n">0</span>);
+tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">15</span>, <span class="n">15</span>, <span class="n">225</span>, <span class="n">0</span>);
+tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">15</span>, <span class="n">15</span>, <span class="n">450</span>, <span class="n">0</span>);
+tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">15</span>, <span class="n">15</span>, <span class="n">675</span>, <span class="n">0</span>);
+tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">15</span>, <span class="n">15</span>, <span class="n">900</span>, <span class="n">1</span>);
+<span class="k">$display</span>(<span class="s">"PASS: maximum dot product = %0d"</span>, acc);</code></pre>
+            </div>
+            <div class="dp-code-notes">
+              <ol>
+                <li>Each <code>tick(...)</code> sets the inputs for one clock cycle, then checks <code>acc</code> and <code>done</code> against the expected values (the last two numbers).</li>
+                <li>Test 1 also checks that a paused step (enable = 0) doesn’t change the sum.</li>
+                <li>It checks that a fifth pair is ignored once <code>done</code> is 1.</li>
+                <li>Test 2 drives the worst case: four 15 × 15 products reach exactly 900.</li>
+              </ol>
+            </div>
+          </div>
+          <figure class="dp-media card dp-wide">
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/sim-testbench-pass.webp" data-label="Testbench, design, and simulation log"></div>
+            <figcaption>EDA Playground: the testbench (left), my <code>dotprod_mod</code> design (right), and the log reporting all four tests passed.</figcaption>
+          </figure>
+          <figure class="dp-media card dp-wide dp-gap">
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/sim-waveform.webp" data-label="EPWave waveform"></div>
+            <figcaption>EPWave: <code>acc</code> steps 0 → 6 → 14 → 19 → 25 and <code>done</code> goes high. The next test then climbs 225 → 450 → 675 → 900. Click to enlarge.</figcaption>
+          </figure>
+
+        </div>
+      </section>
+
+      <section id="fpga" class="section dp-sub">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">02 · The Process</div>
+            <h2>FPGA Implementation</h2>
+            <p class="section-sub">From SystemVerilog to a programmed Artix-7 with AMD Vivado.</p>
+          </div>
+          <ol class="dp-flow">
+            <li><span>1</span>Synthesis</li>
+            <li><span>2</span>Placement &amp; routing</li>
+            <li><span>3</span>Timing analysis</li>
+            <li><span>4</span>Bitstream</li>
+            <li><span>5</span>Program the FPGA</li>
+          </ol>
+          <figure class="dp-media card dp-wide dp-schematic">
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-schematic-top.webp" data-label="Top-level synthesized schematic"></div>
+            <figcaption><strong>The circuit Vivado built from my code</strong> (top level, 49 cells). Left to right: input buffers for the clock, switches, and buttons; two flip-flops per switch (<code>sw_sync1</code>, <code>sw_sync2</code>) that synchronize the inputs to the clock; debouncers for the Start, MAC, and Reset buttons; the <code>accelerator</code> block; and output buffers driving the 16 LEDs. Click to enlarge.</figcaption>
+          </figure>
+          <figure class="dp-media card dp-wide dp-schematic">
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-schematic-accelerator.webp" data-label="Accelerator synthesized schematic"></div>
+            <figcaption><strong>Inside the <code>accelerator</code> block</strong> (50 cells), matching my block diagram. Top left: the 2-bit counter (<code>count_reg</code>) and the <code>running</code> and <code>done</code> flags that form the control unit. Left and bottom: the 4 × 4 multiplier, built from lookup tables and carry chains (<code>product</code> cells). Bottom right: the 10-bit adder (<code>acc0_carry</code>). Right edge: the ten flip-flops of the accumulator register (<code>acc_reg[0]</code>–<code>acc_reg[9]</code>). Click to enlarge.</figcaption>
+          </figure>
+          <figure class="dp-media card dp-schematic dp-map">
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/schematic-region-map.webp" data-label="Simplified map of the accelerator schematic"></div>
+            <figcaption><strong>Simplified map of the schematic above.</strong> I grouped the real cells into four regions: (1) control logic, (2) the multiplier, (3) the adder, and (4) the registers that hold the running sum and the done flag. The adder’s output loops back into the registers, which is the “accumulate” in multiply-accumulate.</figcaption>
+          </figure>
+          <div class="dp-gallery dp-gallery-2">
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-sources.webp" data-label="Vivado source hierarchy"></div>
+              <figcaption><strong>Project.</strong> The top-level module <code>basys3_top</code> connects my accelerator to the board’s switches, buttons, and LEDs.</figcaption>
+            </figure>
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-synthesis.webp" data-label="Synthesized design"></div>
+              <figcaption><strong>Synthesis.</strong> Vivado turns the code into a netlist: the <code>dotprod_mod</code> accelerator plus three button debouncers.</figcaption>
+            </figure>
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-utilization.webp" data-label="Utilization report"></div>
+              <figcaption><strong>Utilization.</strong> 57 LUTs (0.27%) and 104 flip-flops (0.25%) of the Artix-7 XC7A35T.</figcaption>
+            </figure>
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-implementation-timing.webp" data-label="Implemented design and timing summary"></div>
+              <figcaption><strong>Implementation and timing.</strong> Worst setup slack is +4.769 ns and worst hold slack +0.121 ns, with 0 failing endpoints out of 178. All timing constraints are met.</figcaption>
+            </figure>
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-bitstream.webp" data-label="Bitstream generation completed"></div>
+              <figcaption><strong>Bitstream.</strong> Vivado generates the configuration file that programs the FPGA.</figcaption>
+            </figure>
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-hardware-manager.webp" data-label="Hardware Manager"></div>
+              <figcaption><strong>Programming.</strong> Hardware Manager loads <code>basys3_top.bit</code> onto the board’s xc7a35t.</figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="outcomes" class="section dp-sub">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">02 · The Process</div>
+            <h2>Project Successes and Failures</h2>
+            <p class="section-sub">What worked, what got in the way, and the engineering decisions I made.</p>
           </div>
           <div class="dp-grid-2">
             <div class="card dp-card dp-success">
@@ -408,17 +542,44 @@
               </ul>
             </div>
             <div class="card dp-card dp-challenge">
-              <h3 class="card-title">Challenges and how I solved them</h3>
+              <h3 class="card-title">Challenges, decisions, and solutions</h3>
               <ul class="points">
                 <li><strong>Starting from zero.</strong> I had no hardware background, so I spent October learning digital logic and SystemVerilog before designing anything.</li>
                 <li><strong>Thinking in hardware, not Java.</strong> I had to stop picturing code that runs line by line and start picturing circuits that all run at once on each clock edge.</li>
                 <li><strong>Vivado doesn’t run on a Mac.</strong> I set up an Ubuntu Linux virtual machine with UTM on my MacBook and ran Vivado 2023.2 inside it, then troubleshot the VM, the board’s power, and the USB connection before the FPGA would program.</li>
+                <li><strong>Adapting simulated circuitry to physical hardware.</strong> In simulation, inputs change cleanly on the clock. On a real board they don’t, so I mapped every signal to a physical pin with the Basys 3 constraints (XDC) file and passed each switch through two flip-flops to synchronize it to the clock.</li>
                 <li><strong>Mechanical buttons “bounce.”</strong> One press can look like several, which would run several MACs at once. I added a debouncer module for each button so one press counts as exactly one action.</li>
                 <li><strong>Picking the accumulator width.</strong> An 8-bit register overflows at 255, but the largest possible answer is 900. I worked out the worst case and used 10 bits.</li>
                 <li><strong>Stopping at the right time.</strong> The circuit has to ignore extra presses after the fourth MAC. A 2-bit counter and done flag handle this, and I tested it in both simulation and hardware.</li>
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- ============================ 03 — The Outcome ============================ -->
+      <section id="the-outcome" class="dp-group">
+        <div class="wrap">
+          <div class="dp-group-num">03</div>
+          <div>
+            <h2 class="dp-group-title">The Outcome</h2>
+            <p class="dp-group-sub">The working accelerator, what I gained, and what comes next.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo" class="section dp-sub">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">03 · The Outcome</div>
+            <h2>Physical Demonstration</h2>
+            <p class="section-sub">The accelerator running on the Basys 3.</p>
+          </div>
+          <figure class="dp-media dp-media-hero card">
+            <div class="media-slot" data-kind="video" data-src="assets/discovery/01_FPGA_Demonstration.mp4" data-poster="assets/discovery/01_FPGA_Demonstration.jpg" data-label="Full demonstration video"></div>
+            <figcaption><strong>Demonstration.</strong> Reset, Start, then four presses of the center button: 6 → 14 → 19 → 25. The done LED lights after the fourth MAC.</figcaption>
+          </figure>
+          <h3 class="dp-subhead">Extra hardware tests</h3>
           <div class="dp-grid-2">
             <figure class="dp-media card">
               <div class="media-slot" data-kind="video" data-src="assets/discovery/02_Control_Logic_Test.mp4" data-poster="assets/discovery/02_Control_Logic_Test.jpg" data-label="Control logic test video"></div>
@@ -433,19 +594,34 @@
               </figcaption>
             </figure>
           </div>
+          <h3 class="dp-subhead">The hardware</h3>
+          <div class="dp-gallery">
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-01-board.webp" data-label="Photo: entire Basys 3 board"></div>
+              <figcaption>The Digilent Basys 3 board: 16 switches, 5 pushbuttons, 16 LEDs, and the micro-USB port for power and programming.</figcaption>
+            </figure>
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-02-result-25.webp" data-label="Photo: LEDs showing 25 and done"></div>
+              <figcaption>Final result: LD4, LD3, and LD0 are lit (binary 0000011001 = 25), and LD15 shows the calculation is done.</figcaption>
+            </figure>
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-03-chip.webp" data-label="Photo: Artix-7 chip close-up"></div>
+              <figcaption>The AMD Artix-7 XC7A35T FPGA that holds my circuit, next to the board’s 100 MHz clock input.</figcaption>
+            </figure>
+            <figure class="dp-media card">
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-04-setup.webp" data-label="Photo: Basys 3 connected to my laptop"></div>
+              <figcaption>My development setup: the Basys 3 connected to my laptop over USB, which powers the board and programs it from Vivado.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      <!-- ============================ 4. Skills ============================ -->
-      <section id="skills" class="section">
+      <section id="skills" class="section dp-sub">
         <div class="wrap">
-          <div class="section-head dp-part-head">
-            <span class="dp-part-num" aria-hidden="true">4</span>
-            <div>
-              <div class="eyebrow">Part 4 · What I Gained</div>
-              <h2>ECE Skills Gained</h2>
-              <p class="section-sub">The engineering skills this project gave me.</p>
-            </div>
+          <div class="section-head">
+            <div class="eyebrow">03 · The Outcome</div>
+            <h2>ECE Skills Gained</h2>
+            <p class="section-sub">The engineering skills this project gave me.</p>
           </div>
           <div class="dp-skills">
             <article class="card dp-skill">
@@ -476,29 +652,30 @@
         </div>
       </section>
 
-      <!-- ============================ 5. Final thoughts ============================ -->
-      <section id="thoughts" class="section">
+      <section id="thoughts" class="section dp-sub">
         <div class="wrap">
-          <div class="section-head dp-part-head">
-            <span class="dp-part-num" aria-hidden="true">5</span>
-            <div>
-              <div class="eyebrow">Part 5 · Reflection</div>
-              <h2>Final Thoughts</h2>
-              <p class="section-sub">My overall experience and where I want to take it next.</p>
-            </div>
+          <div class="section-head">
+            <div class="eyebrow">03 · The Outcome</div>
+            <h2>Final Thoughts &amp; Future Directions</h2>
+            <p class="section-sub">My overall experience and where I want to take it next.</p>
           </div>
           <div class="dp-split">
             <div class="prose">
               <p>Seeing the LEDs light up with exactly the number my simulation predicted was the most satisfying part of the project. It made the connection between a few lines of code and a physical circuit feel real.</p>
-              <p>The project strengthened my interest in my threads, <strong>Computing Hardware &amp; Emerging Architectures</strong> and <strong>Systems &amp; Architecture</strong>. Building one MAC unit showed me why AI chips are designed the way they are: reusing hardware saves area but takes more clock cycles, and every register has to be sized for the worst case.</p>
+              <p>The project strengthened my interest in my threads, <strong>Computing Hardware &amp; Emerging Architectures (CHEA)</strong> and <strong>Systems &amp; Architecture</strong>. Building one MAC unit showed me why AI chips are designed the way they are: reusing hardware saves area but takes more clock cycles, and every register has to be sized for the worst case.</p>
               <p>It also connects directly to my other work, including the RISC-V CPU I designed for Silicon Jackets and my GPU cluster research with AI@GT.</p>
             </div>
             <div class="card dp-card">
-              <h3 class="card-title">If I continue the project</h3>
+              <h3 class="card-title">If I continue this project</h3>
               <ul class="points">
                 <li>Support longer vectors and wider, signed numbers.</li>
                 <li>Show the result in decimal on the board’s 7-segment display.</li>
                 <li>Put several MAC units side by side to compute in parallel, a first step toward a systolic array like the ones in TPUs.</li>
+              </ul>
+              <h3 class="card-title dp-gap-sm">Future directions</h3>
+              <ul class="points">
+                <li><strong>VLSI design:</strong> take designs like this past the FPGA to a physical chip layout, building on the RTL-to-GDSII flow from my RISC-V CPU.</li>
+                <li><strong>Tiny Tapeout:</strong> a program that lets students manufacture a small design on a real shared chip, a natural next step for this accelerator.</li>
               </ul>
             </div>
           </div>
