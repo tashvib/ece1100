@@ -4,15 +4,19 @@
 // =================================================================
 
 // The Discovery Project is featured at the top of the Projects page.
-// Fill this in by Week 15. Set `ready: true` once it's done.
+// Its full write-up lives on discovery.html; this card links there.
 const discoveryProject = {
-  ready: false,
-  name: "Discovery Project Showcase",
-  summary: "",        // a short description of the project, the problem, and your role
-  outcomes: [],       // e.g. ["What you built", "Results", "What you learned"]
-  image: "",          // e.g. "assets/discovery.jpg"
-  video: "",          // optional YouTube embed URL, e.g. "https://www.youtube.com/embed/VIDEO_ID"
-  links: []           // e.g. [{ label: "Slides", url: "https://..." }]
+  ready: true,
+  name: "Dot-Product Accelerator on an FPGA",
+  summary: "A four-element multiply-accumulate (MAC) accelerator I designed in SystemVerilog, verified in simulation, and implemented on a Basys 3 FPGA with Vivado. It reuses one multiplier and one 10-bit accumulator across four operations, the same building block behind neural-network hardware.",
+  outcomes: [
+    "Computed the dot product on real hardware: the LEDs show 25, matching my hand calculation and simulation.",
+    "Used 57 LUTs and 104 flip-flops and met timing with positive slack.",
+    "Sized the accumulator for the worst case (4 × 15 × 15 = 900) so it can never overflow."
+  ],
+  image: "",          // e.g. "assets/discovery/photo-02-result-25.jpg"
+  video: "",          // optional YouTube embed URL
+  links: [{ label: "View the full project", url: "discovery.html", internal: true }]
 };
 
 // Projects. Optional link fields: github, devpost, demo, website
@@ -241,7 +245,11 @@ function renderDiscovery(container){
   }
   if(p.links && p.links.length){
     const row = el('div', 'link-row');
-    p.links.forEach((l, i) => row.appendChild(linkBtn(l.label, l.url, i === 0 ? 'is-dark' : '')));
+    p.links.forEach((l, i) => {
+      const a = linkBtn(l.label, l.url, i === 0 ? 'is-dark' : '');
+      if(l.internal){ a.removeAttribute('target'); a.removeAttribute('rel'); a.classList.add('dp-internal'); }
+      row.appendChild(a);
+    });
     body.appendChild(row);
   }
 
