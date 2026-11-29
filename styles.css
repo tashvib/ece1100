@@ -465,3 +465,24 @@ h1, h2, h3{line-height:1.2; margin:0}
 .dp-schematic{margin-bottom:24px}
 .dp-schematic .media-slot{background:#fff}
 .dp-map{max-width:640px}
+
+/* Discovery page: chronological progress timeline */
+.dp-intro{max-width:72ch; color:var(--muted); font-size:17px; margin:0 0 28px}
+.dp-phases{position:relative; margin-bottom:32px}
+.dp-phases::before{content:""; position:absolute; left:19px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--accent), var(--gold))}
+.dp-phase{position:relative; display:grid; grid-template-columns:40px minmax(0, 1fr); gap:20px; padding-bottom:36px}
+.dp-phase:last-child{padding-bottom:0}
+.dp-phase-marker{position:relative; z-index:1; width:40px; height:40px; border-radius:50%; background:var(--surface); border:2px solid var(--accent); color:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:15px}
+.dp-phase-date{display:inline-block; font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:3px 10px; border-radius:999px; margin-top:8px}
+.dp-phase-title{font-size:21px; font-weight:600; margin:8px 0 6px}
+.dp-phase-text{max-width:72ch}
+.dp-phase-text p{font-size:16px; margin:0 0 12px}
+.dp-evidence{margin-top:18px}
+.dp-evidence-head{font-size:16px; font-weight:600; margin:28px 0 14px}
+.dp-resources{max-width:720px}
+.dp-resources .dp-table a{font-weight:500}
+@media (max-width:640px){
+  .dp-phases::before{left:13px}
+  .dp-phase{grid-template-columns:28px minmax(0, 1fr); gap:12px}
+  .dp-phase-marker{width:28px; height:28px; font-size:13px}
+}
