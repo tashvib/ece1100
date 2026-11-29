@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=34">
+    <link rel="stylesheet" href="styles.css?v=36">
   </head>
   <body>
     <header class="site-header">
@@ -196,7 +196,7 @@
                   <tr><td>LD15</td><td>Done: all four MACs complete</td></tr>
                 </tbody>
               </table>
-              <p class="card-text dp-note">Each button passes through its own debouncer module, so one physical press counts as exactly one action.</p>
+              <p class="card-text dp-note">Each button passes through its own debouncer module, so one physical press counts as exactly one action. Each switch passes through two flip-flops that synchronize it to the clock.</p>
             </div>
             <div class="card dp-card">
               <h3 class="card-title">Why a 10-bit accumulator?</h3>
@@ -240,6 +240,18 @@
           </figure>
 
           <h3 class="dp-subhead">Step 4 · Vivado implementation</h3>
+          <figure class="dp-media card dp-wide dp-schematic">
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-schematic-top.webp" data-label="Top-level synthesized schematic"></div>
+            <figcaption><strong>The circuit Vivado built from my code</strong> (top level, 49 cells). Left to right: input buffers for the clock, switches, and buttons; two flip-flops per switch (<code>sw_sync1</code>, <code>sw_sync2</code>) that synchronize the inputs to the clock; debouncers for the Start, MAC, and Reset buttons; the <code>accelerator</code> block; and output buffers driving the 16 LEDs. Click to enlarge.</figcaption>
+          </figure>
+          <figure class="dp-media card dp-wide dp-schematic">
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-schematic-accelerator.webp" data-label="Accelerator synthesized schematic"></div>
+            <figcaption><strong>Inside the <code>accelerator</code> block</strong> (50 cells), matching my block diagram. Top left: the 2-bit counter (<code>count_reg</code>) and the <code>running</code> and <code>done</code> flags that form the control unit. Left and bottom: the 4 × 4 multiplier, built from lookup tables and carry chains (<code>product</code> cells). Bottom right: the 10-bit adder (<code>acc0_carry</code>). Right edge: the ten flip-flops of the accumulator register (<code>acc_reg[0]</code>–<code>acc_reg[9]</code>). Click to enlarge.</figcaption>
+          </figure>
+          <figure class="dp-media card dp-schematic dp-map">
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/schematic-region-map.webp" data-label="Simplified map of the accelerator schematic"></div>
+            <figcaption><strong>Simplified map of the schematic above.</strong> I grouped the real cells into four regions: (1) control logic, (2) the multiplier, (3) the adder, and (4) the registers that hold the running sum and the done flag. The adder’s output loops back into the registers, which is the “accumulate” in multiply-accumulate.</figcaption>
+          </figure>
           <div class="dp-gallery dp-gallery-2">
             <figure class="dp-media card">
               <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-sources.webp" data-label="Vivado source hierarchy"></div>
