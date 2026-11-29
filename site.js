@@ -11,10 +11,11 @@ const discoveryProject = {
   summary: "A four-element multiply-accumulate (MAC) accelerator I designed in SystemVerilog, verified in simulation, and implemented on a Basys 3 FPGA with Vivado. It reuses one multiplier and one 10-bit accumulator across four operations, the same building block behind neural-network hardware.",
   outcomes: [
     "Computed the dot product on real hardware: the LEDs show 25, matching my hand calculation and simulation.",
-    "Used 57 LUTs and 104 flip-flops and met timing with positive slack.",
+    "Used 57 LUTs and 104 flip-flops (about 0.3% of the chip) and met timing with +4.769 ns of slack.",
     "Sized the accumulator for the worst case (4 × 15 × 15 = 900) so it can never overflow."
   ],
-  image: "",          // e.g. "assets/discovery/photo-02-result-25.jpg"
+  image: "assets/discovery/photo-02-result-25.webp",
+  imageAlt: "Basys 3 board with LEDs showing the final dot-product result of 25 and the done LED lit",
   video: "",          // optional YouTube embed URL
   links: [{ label: "View the full project", url: "discovery.html", internal: true }]
 };
@@ -217,7 +218,7 @@ function renderDiscovery(container){
 
   const card = el('article', 'card featured-card reveal');
 
-  const media = el('div', 'featured-media');
+  const media = el('div', 'featured-media' + (p.image && !p.video ? ' is-contain' : ''));
   if(p.video){
     const frame = document.createElement('iframe');
     frame.src = p.video;
@@ -228,7 +229,7 @@ function renderDiscovery(container){
   } else if(p.image){
     const img = document.createElement('img');
     img.src = p.image;
-    img.alt = p.name;
+    img.alt = p.imageAlt || p.name;
     img.loading = 'lazy';
     media.appendChild(img);
   }
