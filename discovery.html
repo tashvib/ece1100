@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=33">
+    <link rel="stylesheet" href="styles.css?v=34">
   </head>
   <body>
     <header class="site-header">
@@ -27,76 +27,101 @@
     </header>
 
     <main class="discovery">
-      <!-- ============================ Overview ============================ -->
+      <!-- ============================ Hero ============================ -->
       <section class="page-head">
         <div class="wrap">
           <div class="eyebrow">ECE 1100 Discovery Project</div>
           <h1 class="page-title">A Dot-Product Accelerator on an FPGA</h1>
-          <p class="dp-lede">I designed a four-element multiply-accumulate (MAC) accelerator in SystemVerilog, verified it in simulation, and implemented it on a Basys 3 FPGA with Vivado. It computes a dot product, the operation neural-network hardware runs billions of times per second.</p>
+          <p class="dp-lede">I designed a four-element multiply-accumulate (MAC) accelerator in SystemVerilog, verified it in simulation, and implemented it on a Basys 3 FPGA with Vivado. It computes a dot product, the core operation inside neural-network hardware.</p>
           <ul class="dp-stats" aria-label="Results at a glance">
             <li><span class="dp-stat-num">25</span><span class="dp-stat-label">Final result, matched in simulation and on hardware</span></li>
-            <li><span class="dp-stat-num">57</span><span class="dp-stat-label">LUTs used</span></li>
-            <li><span class="dp-stat-num">104</span><span class="dp-stat-label">Flip-flops used</span></li>
-            <li><span class="dp-stat-num">4.769 ns</span><span class="dp-stat-label">Worst setup slack: all timing met</span></li>
-            <li><span class="dp-stat-num">10-bit</span><span class="dp-stat-label">Accumulator, sized for the worst case</span></li>
+            <li><span class="dp-stat-num">4 / 4</span><span class="dp-stat-label">Simulation tests passed</span></li>
+            <li><span class="dp-stat-num">57 · 104</span><span class="dp-stat-label">LUTs · flip-flops (about 0.3% of the chip)</span></li>
+            <li><span class="dp-stat-num">+4.769 ns</span><span class="dp-stat-label">Worst setup slack: all timing met</span></li>
           </ul>
           <ul class="tag-list">
-            <li>SystemVerilog</li><li>Vivado</li><li>Basys 3 (Artix-7)</li><li>EDA Playground</li><li>EPWave</li>
+            <li>SystemVerilog</li><li>Vivado 2023.2</li><li>Basys 3 (Artix-7)</li><li>EDA Playground</li><li>EPWave</li>
           </ul>
           <nav class="dp-toc" aria-label="On this page">
-            <a href="#demo">Demo</a>
-            <a href="#why">Why it matters</a>
-            <a href="#design">Design</a>
-            <a href="#verification">Verification</a>
-            <a href="#implementation">Implementation</a>
-            <a href="#tests">Extra tests</a>
-            <a href="#learned">What I learned</a>
+            <a href="#overview">Overview</a>
+            <a href="#idea">1 · Idea</a>
+            <a href="#progress">2 · Progress</a>
+            <a href="#outcomes">3 · Successes &amp; Challenges</a>
+            <a href="#skills">4 · ECE Skills</a>
+            <a href="#thoughts">5 · Final Thoughts</a>
           </nav>
         </div>
       </section>
 
-      <!-- ============================ Demo ============================ -->
-      <section id="demo" class="section section-flush">
+      <!-- ============================ Overview ============================ -->
+      <section id="overview" class="section section-flush">
         <div class="wrap">
           <div class="section-head">
-            <h2>Live Demonstration</h2>
-            <p class="section-sub">The accelerator running on the board: four MAC operations ending at 25.</p>
+            <h2>Project Overview</h2>
+            <p class="section-sub">The project and its results in brief.</p>
           </div>
-          <figure class="dp-media dp-media-hero card">
-            <div class="media-slot" data-kind="video" data-src="assets/discovery/01_FPGA_Demonstration.mp4" data-poster="assets/discovery/01_FPGA_Demonstration.jpg" data-label="Full demonstration video"></div>
-            <figcaption>Reset, Start, then four presses of the center button. The done LED lights after the fourth MAC.</figcaption>
-          </figure>
+          <div class="dp-overview">
+            <div class="prose">
+              <p class="lede">Neural networks spend most of their time doing one thing: multiplying numbers together and adding up the results. For my Discovery Project, I built the hardware that performs that operation, a dot-product accelerator, and ran it on a real FPGA.</p>
+              <p>A dot product takes two lists of numbers, multiplies each matching pair, and sums the products. In a neural network, one list holds a neuron’s inputs and the other holds its learned weights. Chips built for AI, such as GPUs and Google’s TPUs, contain thousands of small circuits called multiply-accumulate (MAC) units that do exactly this. Since I want to work in AI hardware acceleration, I wanted to build one of these units myself instead of only reading about them.</p>
+              <p>My accelerator computes a four-element dot product of 4-bit unsigned numbers. The input <em>x</em> is set on switches SW3–SW0 and the weight <em>w</em> on SW7–SW4. Each press of the center button multiplies the current pair and adds the product to a running total stored in an accumulator register. Instead of building four separate multipliers, the design reuses one multiplier and one adder across four clock-controlled steps. That trade-off between speed and chip area is the same one real accelerators make. A control unit counts the four operations, lights a “done” LED when they are finished, and ignores any further presses until the board is reset. The 10-bit result appears in binary on LEDs LD9–LD0.</p>
+              <p>I followed the same flow used in industry. I wrote the design in SystemVerilog, then built a self-checking testbench and simulated it on EDA Playground. All four tests passed: a normal dot product, the largest possible result, an all-zero input, and a reset in the middle of a calculation. Next I used AMD Vivado to synthesize the design into logic gates, place and route it on the Artix-7 chip, check its timing, and generate a bitstream to program the Basys 3 board.</p>
+              <p>The results matched at every stage. For the inputs (2, 4, 1, 3) and weights (3, 2, 5, 2), the expected answer is 2·3 + 4·2 + 1·5 + 3·2 = 25, and the board’s LEDs showed exactly 25. The design used 57 lookup tables and 104 flip-flops, about 0.3% of the chip, and met timing with 4.769 ns of slack at the board’s 100 MHz clock. I also ran two extra hardware tests. In the first, the result stayed at 25 after it finished, even when I changed the switches or pressed the button again. In the second, I set every input to 15 to produce the worst case, 900, which proved my 10-bit accumulator never overflows.</p>
+              <p>This project taught me how a circuit that does arithmetic also has to know <em>when</em> to do it, and it gave me hands-on experience with the complete path from code to working hardware.</p>
+            </div>
+            <figure class="dp-media dp-media-hero card">
+              <div class="media-slot" data-kind="video" data-src="assets/discovery/01_FPGA_Demonstration.mp4" data-poster="assets/discovery/01_FPGA_Demonstration.jpg" data-label="Full demonstration video"></div>
+              <figcaption><strong>Demonstration.</strong> Reset, Start, then four presses of the center button: 6 → 14 → 19 → 25. The done LED lights after the fourth MAC.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      <!-- ============================ Why ============================ -->
-      <section id="why" class="section">
+      <!-- ============================ 1. Idea ============================ -->
+      <section id="idea" class="section">
         <div class="wrap">
-          <div class="section-head">
-            <h2>Why a Dot Product?</h2>
-            <p class="section-sub">The core arithmetic of a neural network.</p>
+          <div class="section-head dp-part-head">
+            <span class="dp-part-num" aria-hidden="true">1</span>
+            <div>
+              <div class="eyebrow">Part 1 · The Problem</div>
+              <h2>Discovery Project Idea</h2>
+              <p class="section-sub">Why I chose to build a dot-product accelerator.</p>
+            </div>
           </div>
           <div class="dp-split">
             <div class="prose">
-              <p>Each neuron in a neural network multiplies its inputs by a set of weights and adds the products together. That's a dot product. AI accelerators such as GPUs and TPUs are mostly big arrays of the same building block: a <strong>multiply-accumulate (MAC) unit</strong>.</p>
-              <p>I wanted to build that building block myself, in real hardware, and see what it takes to make a circuit that does arithmetic and also knows <em>when</em> to do it.</p>
+              <p><strong>The pitch:</strong> build the basic building block of an AI chip, a multiply-accumulate unit, and run it on real hardware.</p>
+              <p>I’m interested in how AI workloads actually run on chips. Each neuron in a neural network multiplies its inputs by a set of weights and adds the products together, which is a dot product. AI accelerators are mostly large arrays of the same <strong>multiply-accumulate (MAC) unit</strong>, repeated thousands of times.</p>
+              <p>Starting with a single MAC unit kept the project small enough to finish in a semester while still teaching the full hardware flow: design, simulation, synthesis, implementation, and testing on a real FPGA.</p>
             </div>
             <div class="card dp-formula">
               <div class="dp-formula-eq">x · w = x<sub>0</sub>w<sub>0</sub> + x<sub>1</sub>w<sub>1</sub> + x<sub>2</sub>w<sub>2</sub> + x<sub>3</sub>w<sub>3</sub></div>
-              <p>Instead of four multipliers, my design reuses <strong>one multiplier and one accumulator</strong> across four clocked steps. That saves hardware, which is the same trade-off real accelerators make.</p>
+              <p><strong>My goal:</strong> compute this sum in hardware for four pairs of 4-bit numbers, using <strong>one shared multiplier and accumulator</strong>, and show the result on the board’s LEDs.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ============================ Design ============================ -->
-      <section id="design" class="section">
+      <!-- ============================ 2. Progress ============================ -->
+      <section id="progress" class="section">
         <div class="wrap">
-          <div class="section-head">
-            <h2>Design</h2>
-            <p class="section-sub">A datapath that does the math and a control unit that decides when.</p>
+          <div class="section-head dp-part-head">
+            <span class="dp-part-num" aria-hidden="true">2</span>
+            <div>
+              <div class="eyebrow">Part 2 · The Process</div>
+              <h2>Project Progress</h2>
+              <p class="section-sub">How the project went from an idea to a working circuit.</p>
+            </div>
           </div>
+          <ol class="dp-timeline">
+            <li><span class="dp-tl-step">1</span><div><strong>Plan</strong><p>Chose the operation, the input sizes, and which switches, buttons, and LEDs to use.</p></div></li>
+            <li><span class="dp-tl-step">2</span><div><strong>Design</strong><p>Wrote the datapath and control logic in SystemVerilog.</p></div></li>
+            <li><span class="dp-tl-step">3</span><div><strong>Simulate</strong><p>Built a self-checking testbench and checked the waveforms.</p></div></li>
+            <li><span class="dp-tl-step">4</span><div><strong>Implement</strong><p>Synthesized, placed, routed, and timed the design in Vivado.</p></div></li>
+            <li><span class="dp-tl-step">5</span><div><strong>Test on hardware</strong><p>Programmed the Basys 3 and ran three tests on the board.</p></div></li>
+          </ol>
 
+          <h3 class="dp-subhead">Step 2 · Design</h3>
           <figure class="card dp-diagram">
             <svg viewBox="0 0 860 300" role="img" aria-labelledby="dp-arch-title dp-arch-desc">
               <title id="dp-arch-title">Accelerator block diagram</title>
@@ -180,17 +205,8 @@
               <p class="card-text">An 8-bit register tops out at 255 and would overflow on the second MAC. 900 needs 10 bits (2<sup>10</sup> = 1024), so the accumulator can never overflow.</p>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- ============================ Verification ============================ -->
-      <section id="verification" class="section">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Verification in Simulation</h2>
-            <p class="section-sub">I tested the design with a testbench before putting it on hardware.</p>
-          </div>
-
+          <h3 class="dp-subhead">Step 3 · Simulation</h3>
           <div class="card dp-card dp-trace">
             <h3 class="card-title">Accumulator trace</h3>
             <table class="dp-table">
@@ -222,25 +238,8 @@
             <div class="media-slot" data-kind="image" data-src="assets/discovery/sim-waveform.webp" data-label="EPWave waveform"></div>
             <figcaption>EPWave: <code>acc</code> steps 0 → 6 → 14 → 19 → 25 and <code>done</code> goes high. The next test then climbs 225 → 450 → 675 → 900. Click to enlarge.</figcaption>
           </figure>
-        </div>
-      </section>
 
-      <!-- ============================ Implementation ============================ -->
-      <section id="implementation" class="section">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>FPGA Implementation</h2>
-            <p class="section-sub">From SystemVerilog to a programmed Artix-7 with Vivado.</p>
-          </div>
-
-          <ol class="dp-flow">
-            <li><span>1</span>Synthesis</li>
-            <li><span>2</span>Implementation</li>
-            <li><span>3</span>Timing</li>
-            <li><span>4</span>Bitstream</li>
-            <li><span>5</span>Program board</li>
-          </ol>
-
+          <h3 class="dp-subhead">Step 4 · Vivado implementation</h3>
           <div class="dp-gallery dp-gallery-2">
             <figure class="dp-media card">
               <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-sources.webp" data-label="Vivado source hierarchy"></div>
@@ -268,7 +267,7 @@
             </figure>
           </div>
 
-          <h3 class="dp-subhead">The hardware</h3>
+          <h3 class="dp-subhead">Step 5 · On the hardware</h3>
           <div class="dp-gallery">
             <figure class="dp-media card">
               <div class="media-slot" data-kind="image" data-src="assets/discovery/photo-01-board.webp" data-label="Photo: entire Basys 3 board"></div>
@@ -290,12 +289,37 @@
         </div>
       </section>
 
-      <!-- ============================ Extra tests ============================ -->
-      <section id="tests" class="section">
+      <!-- ============================ 3. Outcomes ============================ -->
+      <section id="outcomes" class="section">
         <div class="wrap">
-          <div class="section-head">
-            <h2>Going Further: Two Extra Tests</h2>
-            <p class="section-sub">Testing that the control logic and bit widths hold up, not just the happy path.</p>
+          <div class="section-head dp-part-head">
+            <span class="dp-part-num" aria-hidden="true">3</span>
+            <div>
+              <div class="eyebrow">Part 3 · The Outcome</div>
+              <h2>Successes and Challenges</h2>
+              <p class="section-sub">What worked, what got in the way, and how I handled it.</p>
+            </div>
+          </div>
+          <div class="dp-grid-2">
+            <div class="card dp-card dp-success">
+              <h3 class="card-title">Successes</h3>
+              <ul class="points">
+                <li><strong>Hardware matched simulation:</strong> the board showed 25, the same answer as my hand calculation and the testbench.</li>
+                <li><strong>All four simulation tests passed</strong>, including the worst case and a reset partway through.</li>
+                <li><strong>Timing met with room to spare:</strong> +4.769 ns setup slack and 0 failing paths at 100 MHz.</li>
+                <li><strong>Small and efficient:</strong> 57 LUTs and 104 flip-flops, about 0.3% of the chip.</li>
+                <li><strong>Both extra hardware tests passed</strong> (videos below).</li>
+              </ul>
+            </div>
+            <div class="card dp-card dp-challenge">
+              <h3 class="card-title">Challenges and how I solved them</h3>
+              <ul class="points">
+                <li><strong>Vivado doesn’t run on a Mac.</strong> I set up an Ubuntu Linux virtual machine with UTM on my MacBook and ran Vivado 2023.2 inside it.</li>
+                <li><strong>Mechanical buttons “bounce.”</strong> One press can look like several, which would run several MACs at once. I added a debouncer module for each button so one press counts as exactly one action.</li>
+                <li><strong>Picking the accumulator width.</strong> An 8-bit register overflows at 255, but the largest possible answer is 900. I worked out the worst case and used 10 bits.</li>
+                <li><strong>Stopping at the right time.</strong> The circuit has to ignore extra presses after the fourth MAC. A 2-bit counter and done flag handle this, and I tested it in both simulation and hardware.</li>
+              </ul>
+            </div>
           </div>
           <div class="dp-grid-2">
             <figure class="dp-media card">
@@ -314,25 +338,71 @@
         </div>
       </section>
 
-      <!-- ============================ Learned ============================ -->
-      <section id="learned" class="section">
+      <!-- ============================ 4. Skills ============================ -->
+      <section id="skills" class="section">
         <div class="wrap">
-          <div class="section-head">
-            <h2>What I Learned</h2>
+          <div class="section-head dp-part-head">
+            <span class="dp-part-num" aria-hidden="true">4</span>
+            <div>
+              <div class="eyebrow">Part 4 · What I Gained</div>
+              <h2>ECE Skills Gained</h2>
+              <p class="section-sub">The engineering skills this project gave me.</p>
+            </div>
           </div>
-          <div class="goals-grid">
-            <article class="card goal-card">
-              <h3 class="card-title">Hardware is about timing</h3>
-              <p class="card-text">In software, lines run in order. In hardware, everything happens at once, and the control logic decides which results get saved on each clock edge.</p>
+          <div class="dp-skills">
+            <article class="card dp-skill">
+              <h3 class="card-title">Digital design (RTL)</h3>
+              <p class="card-text">Writing synthesizable SystemVerilog: registers, a multiplier, an adder, and a counter-based control unit, all driven by a clock.</p>
             </article>
-            <article class="card goal-card">
-              <h3 class="card-title">Verify before you build</h3>
-              <p class="card-text">Checking the design in simulation first meant I knew exactly what the LEDs should show before I programmed the board, and the hardware matched: 25.</p>
+            <article class="card dp-skill">
+              <h3 class="card-title">Verification</h3>
+              <p class="card-text">Building a self-checking testbench, covering edge cases (maximum value, all zeros, reset), and debugging with waveforms in EPWave.</p>
             </article>
-            <article class="card goal-card">
-              <h3 class="card-title">Design for the worst case</h3>
-              <p class="card-text">Working out the largest possible sum told me how wide the accumulator had to be, instead of guessing and risking overflow.</p>
+            <article class="card dp-skill">
+              <h3 class="card-title">FPGA design flow</h3>
+              <p class="card-text">Using Vivado for synthesis, implementation, timing analysis, bitstream generation, and programming the board through Hardware Manager.</p>
             </article>
+            <article class="card dp-skill">
+              <h3 class="card-title">Timing and resources</h3>
+              <p class="card-text">Reading timing reports (setup and hold slack) and utilization reports (LUTs and flip-flops) to judge whether a design is correct and efficient.</p>
+            </article>
+            <article class="card dp-skill">
+              <h3 class="card-title">Binary arithmetic and bit widths</h3>
+              <p class="card-text">Sizing registers from the worst-case value so results never overflow, and reading results in binary on the LEDs.</p>
+            </article>
+            <article class="card dp-skill">
+              <h3 class="card-title">Hardware interfacing</h3>
+              <p class="card-text">Mapping switches, buttons, and LEDs to FPGA pins with the Basys 3 constraints (XDC) file, and debouncing real mechanical buttons.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 5. Final thoughts ============================ -->
+      <section id="thoughts" class="section">
+        <div class="wrap">
+          <div class="section-head dp-part-head">
+            <span class="dp-part-num" aria-hidden="true">5</span>
+            <div>
+              <div class="eyebrow">Part 5 · Reflection</div>
+              <h2>Final Thoughts</h2>
+              <p class="section-sub">My overall experience and where I want to take it next.</p>
+            </div>
+          </div>
+          <div class="dp-split">
+            <div class="prose">
+              <p>Seeing the LEDs light up with exactly the number my simulation predicted was the most satisfying part of the project. It made the connection between a few lines of code and a physical circuit feel real.</p>
+              <p>The project strengthened my interest in my threads, <strong>Computing Hardware &amp; Emerging Architectures</strong> and <strong>Systems &amp; Architecture</strong>. Building one MAC unit showed me why AI chips are designed the way they are: reusing hardware saves area but takes more clock cycles, and every register has to be sized for the worst case.</p>
+              <p>It also connects directly to my other work, including the RISC-V CPU I designed for Silicon Jackets and my GPU cluster research with AI@GT.</p>
+            </div>
+            <div class="card dp-card">
+              <h3 class="card-title">If I continue the project</h3>
+              <ul class="points">
+                <li>Support longer vectors and wider, signed numbers.</li>
+                <li>Show the result in decimal on the board’s 7-segment display.</li>
+                <li>Put several MAC units side by side to compute in parallel, a first step toward a systolic array like the ones in TPUs.</li>
+              </ul>
+            </div>
           </div>
           <div class="link-row dp-back">
             <a class="chip-link dp-internal" href="projects.html">← Back to all projects</a>
@@ -402,6 +472,6 @@
         slot.appendChild(node);
       });
     </script>
-    <script src="site.js?v=33"></script>
+    <script src="site.js?v=34"></script>
   </body>
 </html>
