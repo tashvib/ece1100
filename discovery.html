@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=31">
+    <link rel="stylesheet" href="styles.css?v=32">
   </head>
   <body>
     <header class="site-header">
@@ -37,6 +37,7 @@
             <li><span class="dp-stat-num">25</span><span class="dp-stat-label">Final result, matched in simulation and on hardware</span></li>
             <li><span class="dp-stat-num">57</span><span class="dp-stat-label">LUTs used</span></li>
             <li><span class="dp-stat-num">104</span><span class="dp-stat-label">Flip-flops used</span></li>
+            <li><span class="dp-stat-num">4.769 ns</span><span class="dp-stat-label">Worst setup slack: all timing met</span></li>
             <li><span class="dp-stat-num">10-bit</span><span class="dp-stat-label">Accumulator, sized for the worst case</span></li>
           </ul>
           <ul class="tag-list">
@@ -137,8 +138,8 @@
               <text x="790" y="112" class="dp-svg-s">result in binary</text>
               <path d="M680 97 H728" class="dp-svg-wire" marker-end="url(#dp-arrow)"/>
               <!-- control -->
-              <rect x="10" y="214" width="130" height="64" rx="10" class="dp-svg-io"/>
-              <text x="75" y="236" class="dp-svg-t">Buttons</text>
+              <rect x="4" y="214" width="142" height="64" rx="10" class="dp-svg-io"/>
+              <text x="75" y="236" class="dp-svg-t">Debounced buttons</text>
               <text x="75" y="253" class="dp-svg-s">Reset · Start</text>
               <text x="75" y="268" class="dp-svg-s">MAC (center)</text>
               <rect x="380" y="214" width="300" height="64" rx="10" class="dp-svg-block dp-svg-ctrl"/>
@@ -170,6 +171,7 @@
                   <tr><td>LD15</td><td>Done: all four MACs complete</td></tr>
                 </tbody>
               </table>
+              <p class="card-text dp-note">Each button passes through its own debouncer module, so one physical press counts as exactly one action.</p>
             </div>
             <div class="card dp-card">
               <h3 class="card-title">Why a 10-bit accumulator?</h3>
@@ -178,11 +180,6 @@
               <p class="card-text">An 8-bit register tops out at 255 and would overflow on the second MAC. 900 needs 10 bits (2<sup>10</sup> = 1024), so the accumulator can never overflow.</p>
             </div>
           </div>
-
-          <figure class="dp-media card">
-            <div class="media-slot" data-kind="image" data-src="assets/discovery/shot-01-systemverilog.png" data-label="Screenshot: dotprod_mod.sv source code"></div>
-            <figcaption>The SystemVerilog module, <code>dotprod_mod.sv</code>.</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -202,19 +199,28 @@
             </table>
           </div>
 
-          <div class="dp-gallery">
-            <figure class="dp-media card">
-              <div class="media-slot" data-kind="image" data-src="assets/discovery/shot-02-testbench.png" data-label="Screenshot: testbench"></div>
-              <figcaption>Testbench driving the four MAC operations.</figcaption>
-            </figure>
-            <figure class="dp-media card">
-              <div class="media-slot" data-kind="image" data-src="assets/discovery/shot-03-sim-pass.png" data-label="Screenshot: EDA Playground PASS"></div>
-              <figcaption>EDA Playground console reporting PASS.</figcaption>
-            </figure>
+          <div class="dp-grid-2 dp-tests">
+            <div class="card dp-card">
+              <h3 class="card-title">Four self-checking tests</h3>
+              <ul class="points">
+                <li><strong>Normal dot product:</strong> 2·3 + 4·2 + 1·5 + 3·2 = 25. Also checks that a pause doesn't update the sum and that a fifth pair is ignored.</li>
+                <li><strong>Maximum value:</strong> four 15 × 15 products reach 900 without overflow.</li>
+                <li><strong>All zeros:</strong> the result stays 0.</li>
+                <li><strong>Reset:</strong> clears the accumulator and stops the calculation.</li>
+              </ul>
+            </div>
+            <div class="card dp-card dp-pass">
+              <div class="dp-pass-badge">ALL TESTS PASSED</div>
+              <p class="card-text">Simulated with Aldec Riviera-PRO on EDA Playground. Every test checks the accumulator and done flag against the expected value after each clock cycle.</p>
+            </div>
           </div>
           <figure class="dp-media card dp-wide">
-            <div class="media-slot" data-kind="image" data-src="assets/discovery/shot-04-waveform.png" data-label="Screenshot: EPWave waveform"></div>
-            <figcaption>EPWave waveform: the accumulator steps up to 25 and done goes high.</figcaption>
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/sim-testbench-pass.webp" data-label="Testbench, design, and simulation log"></div>
+            <figcaption>EDA Playground: the testbench (left), my <code>dotprod_mod</code> design (right), and the log reporting all four tests passed.</figcaption>
+          </figure>
+          <figure class="dp-media card dp-wide dp-gap">
+            <div class="media-slot" data-kind="image" data-src="assets/discovery/sim-waveform.webp" data-label="EPWave waveform"></div>
+            <figcaption>EPWave: <code>acc</code> steps 0 → 6 → 14 → 19 → 25 and <code>done</code> goes high. The next test then climbs 225 → 450 → 675 → 900. Click to enlarge.</figcaption>
           </figure>
         </div>
       </section>
@@ -235,30 +241,30 @@
             <li><span>5</span>Program board</li>
           </ol>
 
-          <div class="dp-gallery">
+          <div class="dp-gallery dp-gallery-2">
             <figure class="dp-media card">
-              <div class="media-slot" data-kind="image" data-src="assets/discovery/shot-05-sources.png" data-label="Screenshot: Vivado source hierarchy"></div>
-              <figcaption>Vivado project sources and module hierarchy.</figcaption>
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-sources.webp" data-label="Vivado source hierarchy"></div>
+              <figcaption><strong>Project.</strong> The top-level module <code>basys3_top</code> connects my accelerator to the board’s switches, buttons, and LEDs.</figcaption>
             </figure>
             <figure class="dp-media card">
-              <div class="media-slot" data-kind="image" data-src="assets/discovery/shot-06-schematic.png" data-label="Screenshot: synthesized schematic"></div>
-              <figcaption>Synthesized schematic: the circuit Vivado built from my code.</figcaption>
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-synthesis.webp" data-label="Synthesized design"></div>
+              <figcaption><strong>Synthesis.</strong> Vivado turns the code into a netlist: the <code>dotprod_mod</code> accelerator plus three button debouncers.</figcaption>
             </figure>
             <figure class="dp-media card">
-              <div class="media-slot" data-kind="image" data-src="assets/discovery/shot-07-utilization.png" data-label="Screenshot: utilization report"></div>
-              <figcaption>Utilization: 57 LUTs and 104 flip-flops, a tiny fraction of the chip.</figcaption>
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-utilization.webp" data-label="Utilization report"></div>
+              <figcaption><strong>Utilization.</strong> 57 LUTs (0.27%) and 104 flip-flops (0.25%) of the Artix-7 XC7A35T.</figcaption>
             </figure>
             <figure class="dp-media card">
-              <div class="media-slot" data-kind="image" data-src="assets/discovery/shot-08-device.png" data-label="Screenshot: implemented device view"></div>
-              <figcaption>Implemented design: placed logic on the FPGA die.</figcaption>
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-implementation-timing.webp" data-label="Implemented design and timing summary"></div>
+              <figcaption><strong>Implementation and timing.</strong> Worst setup slack is +4.769 ns and worst hold slack +0.121 ns, with 0 failing endpoints out of 178. All timing constraints are met.</figcaption>
             </figure>
             <figure class="dp-media card">
-              <div class="media-slot" data-kind="image" data-src="assets/discovery/shot-09-timing.png" data-label="Screenshot: timing report"></div>
-              <figcaption>Timing report: positive slack, so every timing constraint is met.</figcaption>
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-bitstream.webp" data-label="Bitstream generation completed"></div>
+              <figcaption><strong>Bitstream.</strong> Vivado generates the configuration file that programs the FPGA.</figcaption>
             </figure>
             <figure class="dp-media card">
-              <div class="media-slot" data-kind="image" data-src="assets/discovery/shot-10-hardware-manager.png" data-label="Screenshot: Hardware Manager"></div>
-              <figcaption>Hardware Manager after successfully programming the board.</figcaption>
+              <div class="media-slot" data-kind="image" data-src="assets/discovery/vivado-hardware-manager.webp" data-label="Hardware Manager"></div>
+              <figcaption><strong>Programming.</strong> Hardware Manager loads <code>basys3_top.bit</code> onto the board’s xc7a35t.</figcaption>
             </figure>
           </div>
 
@@ -396,6 +402,6 @@
         slot.appendChild(node);
       });
     </script>
-    <script src="site.js?v=31"></script>
+    <script src="site.js?v=32"></script>
   </body>
 </html>

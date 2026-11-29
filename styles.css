@@ -418,3 +418,14 @@ h1, h2, h3{line-height:1.2; margin:0}
   .dp-stats{grid-template-columns:1fr 1fr}
   .dp-stat-num{font-size:24px}
 }
+.dp-note{font-size:14px; margin-top:14px}
+.dp-gap{margin-top:24px}
+.dp-pass{display:flex; flex-direction:column; justify-content:center}
+.dp-pass-badge{align-self:flex-start; padding:8px 14px; border-radius:999px; background:rgba(63, 163, 91, 0.14); color:#2f7d45; font-weight:600; font-size:14px; letter-spacing:0.04em}
+@media (prefers-color-scheme: dark){ .dp-pass-badge{color:#7fd39a} }
+.dp-tests{margin-bottom:24px}
+.dp-gallery-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
+.dp-gallery-2 .media-slot{background:var(--surface-2); display:flex; align-items:center; justify-content:center; aspect-ratio:16 / 10}
+.dp-gallery-2 .media-slot img{max-height:100%; width:auto; max-width:100%; object-fit:contain}
+.dp-gallery-2 .media-slot.is-empty{aspect-ratio:16 / 10}
+@media (max-width:640px){ .dp-gallery-2{grid-template-columns:1fr} }
