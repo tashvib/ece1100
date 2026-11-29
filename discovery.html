@@ -81,7 +81,7 @@
               <p>I wanted to build that building block myself, in real hardware, and see what it takes to make a circuit that does arithmetic and also knows <em>when</em> to do it.</p>
             </div>
             <div class="card dp-formula">
-              <div class="dp-formula-eq">a · b = a<sub>0</sub>b<sub>0</sub> + a<sub>1</sub>b<sub>1</sub> + a<sub>2</sub>b<sub>2</sub> + a<sub>3</sub>b<sub>3</sub></div>
+              <div class="dp-formula-eq">x · w = x<sub>0</sub>w<sub>0</sub> + x<sub>1</sub>w<sub>1</sub> + x<sub>2</sub>w<sub>2</sub> + x<sub>3</sub>w<sub>3</sub></div>
               <p>Instead of four multipliers, my design reuses <strong>one multiplier and one accumulator</strong> across four clocked steps. That saves hardware, which is the same trade-off real accelerators make.</p>
             </div>
           </div>
@@ -107,11 +107,11 @@
               </defs>
               <!-- inputs -->
               <rect x="10" y="40" width="130" height="44" rx="10" class="dp-svg-io"/>
-              <text x="75" y="60" class="dp-svg-t">a: SW3–SW0</text>
-              <text x="75" y="76" class="dp-svg-s">4 bits</text>
+              <text x="75" y="60" class="dp-svg-t">x: SW3–SW0</text>
+              <text x="75" y="76" class="dp-svg-s">input, 4 bits</text>
               <rect x="10" y="110" width="130" height="44" rx="10" class="dp-svg-io"/>
-              <text x="75" y="130" class="dp-svg-t">b: SW7–SW4</text>
-              <text x="75" y="146" class="dp-svg-s">4 bits</text>
+              <text x="75" y="130" class="dp-svg-t">w: SW7–SW4</text>
+              <text x="75" y="146" class="dp-svg-s">weight, 4 bits</text>
               <!-- multiplier -->
               <rect x="200" y="65" width="120" height="64" rx="10" class="dp-svg-block"/>
               <text x="260" y="94" class="dp-svg-t">Multiplier</text>
@@ -161,8 +161,8 @@
               <table class="dp-table">
                 <thead><tr><th>Board input / output</th><th>Role</th></tr></thead>
                 <tbody>
-                  <tr><td>SW3–SW0</td><td>First 4-bit unsigned operand</td></tr>
-                  <tr><td>SW7–SW4</td><td>Second 4-bit unsigned operand</td></tr>
+                  <tr><td>SW3–SW0</td><td>Input <em>x</em> (4-bit unsigned)</td></tr>
+                  <tr><td>SW7–SW4</td><td>Weight <em>w</em> (4-bit unsigned)</td></tr>
                   <tr><td>Upper button</td><td>Reset: clear accumulator and done</td></tr>
                   <tr><td>Left button</td><td>Start a new dot product</td></tr>
                   <tr><td>Center button</td><td>Perform one MAC operation</td></tr>
@@ -197,7 +197,7 @@
           <div class="card dp-card dp-trace">
             <h3 class="card-title">Accumulator trace</h3>
             <table class="dp-table">
-              <thead><tr><th>Step</th><th>Operation</th><th>Accumulator</th><th>LEDs (LD9–LD0)</th></tr></thead>
+              <thead><tr><th>Step</th><th>Accumulator + (x × w)</th><th>Result</th><th>LEDs (LD9–LD0)</th></tr></thead>
               <tbody id="mac-trace"></tbody>
             </table>
           </div>
@@ -347,27 +347,22 @@
     </footer>
 
     <script>
-      // MAC trace. Fill in a and b for steps 1–3 (leave null to show "—").
-      // Only step 4 (3 × 2, 19 → 25) is confirmed so far.
+      // MAC trace: x = input (SW3–SW0), w = weight (SW7–SW4).
       const macSteps = [
-        { a: null, b: null },
-        { a: null, b: null },
-        { a: null, b: null, total: 19 },
-        { a: 3, b: 2 }
+        { x: 2, w: 3 },
+        { x: 4, w: 2 },
+        { x: 1, w: 5 },
+        { x: 3, w: 2 }
       ];
       (function(){
         const body = document.getElementById('mac-trace');
         if(!body) return;
-        let running = 0, known = true;
+        let running = 0;
         macSteps.forEach((s, i) => {
-          const hasOps = s.a !== null && s.b !== null;
-          if(hasOps && known) running += s.a * s.b; else if(!hasOps) known = false;
-          if(typeof s.total === 'number'){ running = s.total; known = true; }
-          const total = known ? running : null;
+          const before = running;
+          running += s.x * s.w;
           const tr = document.createElement('tr');
-          const op = hasOps ? `${s.a} × ${s.b} = ${s.a * s.b}` : '—';
-          const bin = total === null ? '—' : total.toString(2).padStart(10, '0');
-          tr.innerHTML = `<td>MAC ${i + 1}</td><td>${op}</td><td>${total === null ? '—' : total}</td><td><code>${bin}</code></td>`;
+          tr.innerHTML = `<td>MAC ${i + 1}</td><td>${before} + (${s.x} × ${s.w})</td><td>${running}</td><td><code>${running.toString(2).padStart(10, '0')}</code></td>`;
           if(i === macSteps.length - 1) tr.className = 'is-final';
           body.appendChild(tr);
         });
