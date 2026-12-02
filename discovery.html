@@ -484,7 +484,6 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
           <div class="section-head">
             <div class="eyebrow">02 · The Process</div>
             <h2>FPGA Implementation</h2>
-            <p class="section-sub">From SystemVerilog to a programmed Artix-7 with AMD Vivado.</p>
           </div>
           <ol class="dp-flow">
             <li><span>1</span>Synthesis</li>
@@ -540,7 +539,6 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
           <div class="section-head">
             <div class="eyebrow">02 · The Process</div>
             <h2>Project Successes and Failures</h2>
-            <p class="section-sub">Results, problems encountered, and how they were solved.</p>
           </div>
           <div class="dp-grid-2">
             <div class="card dp-card dp-success">
@@ -557,7 +555,7 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
               <h3 class="card-title">Challenges, decisions, and solutions</h3>
               <ul class="points">
                 <li><strong>Simulation vs. a real board.</strong> My testbench fed in new inputs every clock cycle. At 100 MHz, the board would finish all four MACs in 40 ns, much faster than switches can be changed by hand. I added an <code>enable</code> input tied to the center button, so each press runs exactly one step.</li>
-                <li><strong>Mechanical buttons “bounce.”</strong> One press can look like several, which would run several MACs at once. I added a debouncer module for each button so one press counts as exactly one action.</li>
+                <li><strong>Button bounce.</strong> A pushbutton’s contacts open and close several times when pressed, so one press can register as multiple transitions and trigger multiple MACs. Each button passes through a debouncer module that outputs one pulse per press.</li>
                 <li><strong>Switches can change mid-read.</strong> A switch flipped right as the clock samples it can give an unstable value. Each switch passes through two flip-flops in a row (a two-stage synchronizer) so it settles before it’s used. I also mapped every signal to a physical pin with the Basys 3 constraints (XDC) file.</li>
                 <li><strong>Vivado doesn’t run on a Mac.</strong> I set up an Ubuntu Linux virtual machine with UTM on my MacBook and ran Vivado 2023.2 inside it, then troubleshot the VM, the board’s power, and the USB connection before the FPGA would program.</li>
               </ul>
@@ -637,7 +635,6 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
           <div class="section-head">
             <div class="eyebrow">03 · The Outcome</div>
             <h2>ECE Skills Gained</h2>
-            <p class="section-sub">Technical skills developed during the project.</p>
           </div>
           <div class="dp-skills">
             <article class="card dp-skill">
@@ -662,7 +659,7 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
             </article>
             <article class="card dp-skill">
               <h3 class="card-title">Hardware interfacing</h3>
-              <p class="card-text">Mapping switches, buttons, and LEDs to FPGA pins with the Basys 3 constraints (XDC) file, and debouncing real mechanical buttons.</p>
+              <p class="card-text">Mapping switches, buttons, and LEDs to FPGA pins with the Basys 3 constraints (XDC) file, and debouncing buttons.</p>
             </article>
           </div>
         </div>
@@ -673,21 +670,17 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
           <div class="section-head">
             <div class="eyebrow">03 · The Outcome</div>
             <h2>Final Thoughts &amp; Future Directions</h2>
-            <p class="section-sub">Reflection and next steps.</p>
           </div>
           <ol class="dp-path">
             <li class="card">
-              <span class="dp-path-step">Where I am</span>
               <h3 class="card-title">Interest in AI hardware</h3>
               <p class="card-text">Building a MAC unit strengthened my interest in specialized AI hardware and confirmed my choice of the <strong>Computing Hardware &amp; Emerging Architectures (CHEA)</strong> thread.</p>
             </li>
             <li class="card">
-              <span class="dp-path-step">Next course</span>
               <h3 class="card-title">ECE 4804A: VLSI Design, Theory to Tape-out</h3>
               <p class="card-text">This project covered the logic design. I want to learn how these circuits are implemented and optimized in silicon.</p>
             </li>
             <li class="card">
-              <span class="dp-path-step">Next project</span>
               <h3 class="card-title">From FPGA to ASIC with Tiny Tapeout</h3>
               <p class="card-text">Implement this design as an ASIC through Tiny Tapeout, then test the fabricated chip.</p>
             </li>
