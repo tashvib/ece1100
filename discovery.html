@@ -555,7 +555,7 @@ tick(<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span
               <h3 class="card-title">Challenges, decisions, and solutions</h3>
               <ul class="points">
                 <li><strong>Simulation vs. a real board.</strong> My testbench fed in new inputs every clock cycle. At 100 MHz, the board would finish all four MACs in 40 ns, much faster than switches can be changed by hand. I added an <code>enable</code> input tied to the center button, so each press runs exactly one step.</li>
-                <li><strong>Mechanical buttons “bounce.”</strong> One press can look like several, which would run several MACs at once. I added a debouncer module for each button so one press counts as exactly one action.</li>
+                <li><strong>Button bounce.</strong> A pushbutton’s contacts open and close several times when pressed, so one press can register as multiple transitions and trigger multiple MACs. Each button passes through a debouncer module that outputs one pulse per press.</li>
                 <li><strong>Switches can change mid-read.</strong> A switch flipped right as the clock samples it can give an unstable value. Each switch passes through two flip-flops in a row (a two-stage synchronizer) so it settles before it’s used. I also mapped every signal to a physical pin with the Basys 3 constraints (XDC) file.</li>
                 <li><strong>Vivado doesn’t run on a Mac.</strong> I set up an Ubuntu Linux virtual machine with UTM on my MacBook and ran Vivado 2023.2 inside it, then troubleshot the VM, the board’s power, and the USB connection before the FPGA would program.</li>
               </ul>
